@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRADE: Zero-Annotation Industrial Defect Detection by Reliability-Aware Distillation from Expert VLMs</title>
+<meta name="description" content="GRADE turns an unlabelled production stream and a product name into a cloud-free defect detector: a vision-language model inspects each image next to automatically certified normal references, and a small student learns its evidence.">
+<meta property="og:title" content="GRADE: Zero-Annotation Industrial Defect Detection">
+<meta property="og:description" content="No labels, no normal training set: a VLM teacher on the unlabelled stream, a cloud-free student at deployment.">
+<meta property="og:image" content="static/img/og.jpg">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1012" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233f7d1c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2397C139'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="static/explore/x/t_q.webp" type="image/webp">
+<link rel="stylesheet" href="static/css/style.css">
+<script>(function(){try{var s=localStorage.getItem("grade-theme");var d=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){}})();</script>
+<script src="static/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="GRADE, back to top"><span class="brand-dot" aria-hidden="true"></span>GRADE</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#explore">Explore</a>
+      <a href="#results">Results</a>
+      <a href="#trust">Trust</a>
+      <a href="#limits">Limits</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v2.6M12 19.6v2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M1.8 12h2.6M19.6 12h2.6M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================================================================== HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="pill">Master's Thesis &middot; FAU Erlangen-N&uuml;rnberg &middot; FAPS</p>
+    <h1 class="wordmark">GRADE</h1>
+    <p class="title">Generalizable Reliability-Aware Distillation from Expert VLMs for Zero-Annotation Industrial Defect Detection</p>
+    <p class="authors">
+      <!-- TODO LinkedIn: replace the GitHub link of the first author with the LinkedIn URL -->
+      <a href="https://github.com/MSherbinii">Mohamed ElSherbini</a>
+      <a href="https://www.faps.tf.fau.de/faudir/tim-raffin/">Tim Raffin</a>
+      <a href="https://www.faps.tf.fau.de/faudir/joerg-franke/">J&ouml;rg Franke</a>
+    </p>
+    <p class="affil"><span>Friedrich-Alexander-Universit&auml;t Erlangen-N&uuml;rnberg&nbsp;(FAU)</span> <span class="sep">&middot;</span> <span>Institute for Factory Automation and Production&nbsp;Systems&nbsp;(FAPS)</span></p>
+    <div class="buttons">
+      <a class="btn primary" href="https://colab.research.google.com/github/MSherbinii/grade/blob/main/notebooks/grade_live_demo.ipynb">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Live demo<small>Colab</small></a>
+      <span class="btn is-off" aria-disabled="true" title="The thesis PDF will be linked after submission">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6zM13 3.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>Thesis<small>soon</small></span>
+      <a class="btn" href="https://github.com/MSherbinii/grade">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+      <a class="btn" href="docs/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm3 0v15a1 1 0 0 0 1 1h10V6a1 1 0 0 0-1-1zm2 4h6v1.6H9zm0 3h6v1.6H9z"/></svg>Docs</a>
+      <a class="btn" href="https://github.com/MSherbinii/grade/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg>Verdict files</a>
+      <a class="btn" href="#cite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 12l6 8h2.4L5.6 12l5.8-8zm6 0h-2.4l5.8 8-5.8 8H15l6-8z"/></svg>BibTeX</a>
+    </div>
+  </div>
+
+  <!-- ---------------------------------------------------------- teaser -->
+  <div class="wrap wide">
+    <figure class="teaser" id="teaser" aria-label="Animation: how GRADE works in four steps">
+      <div class="scenes">
+        <div class="scene" data-s="0">
+          <p class="sc-h"><span>1</span>Unlabelled stream</p>
+          <div class="sc-v">
+            <div class="stream">
+              <img src="static/explore/x/t_s0.webp" alt="" width="160" height="160" class="th" style="--i:0">
+              <img src="static/explore/x/t_s1.webp" alt="" width="160" height="160" class="th ok" style="--i:1">
+              <img src="static/explore/x/t_s2.webp" alt="" width="160" height="160" class="th" style="--i:2">
+              <img src="static/explore/x/t_s3.webp" alt="" width="160" height="160" class="th ok" style="--i:3">
+              <img src="static/explore/x/t_s4.webp" alt="" width="160" height="160" class="th" style="--i:4">
+              <img src="static/explore/x/t_s5.webp" alt="" width="160" height="160" class="th" style="--i:5">
+              <img src="static/explore/x/t_s6.webp" alt="" width="160" height="160" class="th" style="--i:6">
+              <img src="static/explore/x/t_s7.webp" alt="" width="160" height="160" class="th ok" style="--i:7">
+            </div>
+          </div>
+          <p class="sc-c">Normal and defective parts, mixed. No labels.<br><b class="certnote">Two experts agree on three normals.</b></p>
+        </div>
+        <div class="scene" data-s="1">
+          <p class="sc-h"><span>2</span>Compare with the VLM</p>
+          <div class="sc-v compare">
+            <div class="refs">
+              <img src="static/explore/x/t_r0.webp" alt="" width="200" height="200">
+              <img src="static/explore/x/t_r1.webp" alt="" width="200" height="200">
+            </div>
+            <div class="vs" aria-hidden="true">vs</div>
+            <img class="query" src="static/explore/x/t_q.webp" alt="" width="200" height="200">
+          </div>
+          <p class="sc-c">The VLM sees the query next to two certified normals.<br><b class="verdict">Verdict: defective</b></p>
+        </div>
+        <div class="scene" data-s="2">
+          <p class="sc-h"><span>3</span>Distil</p>
+          <div class="sc-v distil" aria-hidden="true">
+            <div class="net">
+              <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
+              <div class="heads"><i></i><i></i></div>
+            </div>
+            <div class="targets"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <p class="sc-c">A small student learns the verdicts and dense maps, out of fold.</p>
+        </div>
+        <div class="scene" data-s="3">
+          <p class="sc-h"><span>4</span>Deploy alone</p>
+          <div class="sc-v deploy">
+            <div class="dimg">
+              <img src="static/explore/x/t_d.webp" alt="" width="200" height="200">
+              <img class="dmap" src="static/explore/x/t_dmap.webp" alt="" width="200" height="200">
+            </div>
+            <div class="meter" aria-hidden="true"><span></span></div>
+          </div>
+          <p class="sc-c">One image in, anomaly map and score out.<br><b class="novlm">No VLM &middot; 46&ndash;60 ms</b></p>
+        </div>
+      </div>
+      <figcaption class="t-foot">
+        <div class="t-prog" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i><i data-s="3"></i></div>
+        <button class="icon-btn small" id="t-play" type="button" aria-label="Pause animation">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p class="tldr">An unlabelled production stream and a product name are enough. A VLM inspects each image <em>next to normal references certified from the stream itself</em>, and a small student learns its evidence&nbsp;&mdash; then runs alone.</p>
+    <div class="stats">
+      <div class="stat"><b>91.6</b><span>mean image AUROC on six untouched datasets</span></div>
+      <div class="stat"><b>+3.1</b><span>over MuSc on identical images <small>paired 95&nbsp;% CI [+2.0, +4.3]</small></span></div>
+      <div class="stat"><b>0</b><span>labels, masks or normal training images</span></div>
+    </div>
+    <details class="abstract">
+      <summary><span>Read the abstract</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="abs-body">
+        <p>Automated visual inspection decides for every manufactured part whether it may leave the production line. Learned inspection systems need labelled defects or curated defect-free images, yet after a product changeover only unlabelled production images exist, an unknown and sometimes large share of them defective. Vision-language models know what defects look like, but they judge unreliably, do not know the intended appearance of a specific product and are too slow and costly for inline use; visual zero-shot detectors assume that frequent structures are normal and fail when defects recur or concern the composition of a part. To our knowledge, no published method estimates per product, from the contaminated stream, how far a dense visual detector can be trusted relative to a vision-language model.</p>
+        <p>This thesis presents GRADE, which uses a frozen vision-language model only offline, as a reliability-aware teacher on the unlabelled stream, and distils its evidence into a cloud-free real-time student. Normal references are certified from the stream by the agreement of two experts with different failure modes, and the language model judges each image next to references from other folds; on MVTec LOCO AD this comparison raises the area under the receiver operating characteristic curve (AUROC) for logical anomalies from 69.4 to 89.1. At teacher level, an agreement test on held-out folds gauges without labels how far a visual memory expert can be trusted; a proposition relates this agreement to the expert's true AUROC under conditional independence, and although positively dependent errors make it optimistic, it tracks the expert's accuracy across categories (Pearson 0.77, Spearman 0.46). Pseudo-boxes proved weak supervision (box average precision 21.2&nbsp;% against 66.8&nbsp;% with ground-truth boxes); the deployed student instead distils the comparative verdicts and the dense memory maps and returns an image score, an anomaly map and label-free operating points, with a forward path of 46 to 60&nbsp;ms per image of up to 900&times;900 pixels on one GPU (exported predictor: median 80&nbsp;ms over the 27 development categories, including large images).</p>
+        <p>All design decisions were made on these categories under time-stamped rules. On six generalisation sets untouched for it, the student of Stages I to VI reaches a mean image AUROC of 91.5, against 88.5 for MuSc and 87.8 for AnomalyVFM on identical images. The final system, frozen before it was scored on this design-untouched suite, reaches 91.6: it equals the student on image AUROC and adds label-free operating points, two-scale localisation on large images and leakage-safe cross-fitting on MVTec AD 2. Thus, cross-fitted certification between experts can take the place of target annotation for image-level detection and localisation on the tested benchmarks, whereas label-free operating points need operator confirmation and feature resolution limits the detection of defects of a few pixels.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================================================================== HOW IT WORKS -->
+<section class="sec" id="how">
+  <div class="wrap wide">
+    <header class="sec-h">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, seven stages</h2>
+      <p class="lead">An offline teacher turns the unlabelled stream into trustworthy, dense supervision once per product. The deployed student learns it out of fold and then runs alone.</p>
+    </header>
+
+    <div class="arch" id="arch">
+      <div class="band b-teacher"><span>Offline teacher &middot; once per stream &middot; uses the VLM</span></div>
+      <div class="band b-student"><span>Deployed student &middot; per image &middot; no VLM</span></div>
+
+      <div class="node n-in">
+        <div class="mini-grid" aria-hidden="true">
+          <img src="static/explore/x/t_s0.webp" alt="" width="160" height="160" loading="lazy">
+          <img src="static/explore/x/t_s2.webp" alt="" width="160" height="160" loading="lazy">
+          <img src="static/explore/x/t_s4.webp" alt="" width="160" height="160" loading="lazy">
+          <img src="static/explore/x/t_s5.webp" alt="" width="160" height="160" loading="lazy">
+        </div>
+        <div class="n-txt"><p class="n-t">Unlabelled stream</p><p class="n-s">+ product name</p></div>
+      </div>
+
+      <svg class="flow f1" viewBox="0 0 40 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H34"/><path class="hd" d="M32 1l7 5-7 5"/></svg>
+
+      <div class="step" data-step="0">
+        <p class="st-k">1</p>
+        <h3>Certify normals</h3>
+        <div class="chips" role="group" aria-label="Stages of step 1">
+          <button type="button" data-st="0" aria-pressed="false"><b>I</b> Recurrence</button>
+          <button type="button" data-st="1" aria-pressed="false"><b>II</b> Certification</button>
+        </div>
+        <div class="viz v-cert" aria-hidden="true">
+          <div class="expert e-rec" data-part="0"><svg viewBox="0 0 24 24"><path d="M4 18l4-6 4 3 4-7 4 4"/></svg><span>Recurrence</span></div>
+          <div class="plus">&times;</div>
+          <div class="expert e-vlm" data-part="1"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/></svg><span>Blind VLM</span></div>
+          <div class="arrow-d"></div>
+          <div class="certs"><img src="static/explore/x/t_s1.webp" alt="" width="160" height="160" loading="lazy"><img src="static/explore/x/t_s3.webp" alt="" width="160" height="160" loading="lazy"><img src="static/explore/x/t_s7.webp" alt="" width="160" height="160" loading="lazy"></div>
+          <p class="v-l">certified normals</p>
+        </div>
+      </div>
+
+      <svg class="flow f2" viewBox="0 0 40 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H34"/><path class="hd" d="M32 1l7 5-7 5"/></svg>
+
+      <div class="step" data-step="1">
+        <p class="st-k">2</p>
+        <h3>Compare &amp; remember</h3>
+        <div class="chips" role="group" aria-label="Stages of step 2">
+          <button type="button" data-st="2" aria-pressed="true" class="key"><b>III</b> Comparison</button>
+          <button type="button" data-st="3" aria-pressed="false"><b>IV</b> Memory</button>
+          <button type="button" data-st="4" aria-pressed="false"><b>V</b> ACE</button>
+        </div>
+        <div class="viz v-cmp" aria-hidden="true">
+          <div class="cmp" data-part="2">
+            <div class="refs2"><img src="static/explore/x/t_r0.webp" alt="" width="200" height="200" loading="lazy"><img src="static/explore/x/t_r1.webp" alt="" width="200" height="200" loading="lazy"></div>
+            <img class="q2" src="static/explore/x/t_q.webp" alt="" width="200" height="200" loading="lazy">
+            <span class="tag">VLM verdict</span>
+          </div>
+          <div class="mem" data-part="3"><img src="static/explore/x/t_dmap.webp" alt="" width="200" height="200" loading="lazy"><span>memory map</span></div>
+          <div class="aceg" data-part="4"><svg viewBox="0 0 48 28"><path d="M4 24a20 20 0 0 1 40 0"/><path class="nd" d="M24 24 35 11"/></svg><span>trust audit</span></div>
+        </div>
+      </div>
+
+      <svg class="flow f3" viewBox="0 0 40 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H34"/><path class="hd" d="M32 1l7 5-7 5"/></svg>
+
+      <div class="step s-student" data-step="2">
+        <p class="st-k">3</p>
+        <h3>Distil &amp; deploy</h3>
+        <div class="chips" role="group" aria-label="Stages of step 3">
+          <button type="button" data-st="5" aria-pressed="false"><b>VI</b> Student</button>
+          <button type="button" data-st="6" aria-pressed="false"><b>VII</b> Final system</button>
+        </div>
+        <div class="viz v-stu" aria-hidden="true">
+          <div class="stack" data-part="5">
+            <div class="blk fz">DINOv2 <small>frozen</small></div>
+            <div class="hds"><div class="blk">image heads</div><div class="blk">dense heads</div></div>
+          </div>
+          <div class="out" data-part="6">
+            <div class="o-img"><img src="static/explore/x/t_d.webp" alt="" width="200" height="200" loading="lazy"><img class="o-map" src="static/explore/x/t_dmap.webp" alt="" width="200" height="200" loading="lazy"></div>
+            <div class="o-txt"><b>score</b><span>map &middot; thresholds</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="archcap" id="archcap" aria-live="polite">
+      <div class="ac-txt"><p class="ac-k" id="ac-k"></p><p id="ac-p"></p></div>
+      <div class="ac-num"><b id="ac-n"></b><span id="ac-l"></span></div>
+    </div>
+    <template id="stages">
+      <div data-t="Stage I &middot; Recurrence" data-n="80.5" data-l="image AUROC on the development suite, without any VLM">Patches that do not recur in the rest of the stream are suspicious. Lower-tail distances to all other images give a map, candidate regions and a first label-free ranking.</div>
+      <div data-t="Stage II &middot; Certification" data-n="2 experts" data-l="with different failure modes must agree before an image becomes a reference">A blind VLM gate and region checks across views, together with the recurrence evidence, certify normal references from the contaminated stream. &ldquo;Certified&rdquo; is operational, not a statistical purity guarantee.</div>
+      <div data-t="Stage III &middot; Self-certified comparative inspection" data-n="69.4 &rarr; 89.1" data-l="logical-anomaly AUROC on MVTec LOCO AD, blind vs. comparative">The key step: the VLM judges each image next to two certified normals from other folds, which gives it the product-specific reference it lacks on its own.</div>
+      <div data-t="Stage IV &middot; Reference memory" data-n="92.8" data-l="image AUROC of the dense branch distilled from this memory, six untouched sets">A dense nearest-neighbour map against the images the comparative VLM finds most normal: a visual expert that localises, and the source of the dense supervision.</div>
+      <div data-t="Stage V &middot; Agreement-calibrated evidence (ACE)" data-n="r = 0.77" data-l="Pearson correlation of the label-free agreement with the true AUROC">Gauges without labels how far the visual expert can be trusted. It is optimistic and a teacher-level audit: the deployed student does not use it.</div>
+      <div data-t="Stage VI &middot; The student" data-n="91.5" data-l="mean image AUROC of the Stages I&ndash;VI student, six untouched sets">A frozen DINOv2 with small ridge, patch and dense heads, trained out of fold on the comparative verdicts and the dense memory maps. Pseudo-boxes were weak supervision; dense maps transfer.</div>
+      <div data-t="Stage VII &middot; Final system" data-n="46&ndash;60 ms" data-l="per image up to 900&times;900 px on one GPU, no VLM call">Group-aware folds keep near-duplicates together, a two-scale branch handles images above 1200&nbsp;px, and label-free operating points give thresholds without validation data.</div>
+    </template>
+  </div>
+</section>
+
+<!-- ================================================================== EXPLORER -->
+<section class="sec alt" id="explore">
+  <div class="wrap wide">
+    <header class="sec-h">
+      <p class="eyebrow">See it work</p>
+      <h2>Guess first, then reveal</h2>
+      <p class="lead">Real test images and the outputs of the deployed GRADE student, including the cases it gets wrong.</p>
+    </header>
+
+    <div class="ex-filter" role="group" aria-label="Filter examples">
+      <button type="button" class="chip on" data-f="all" aria-pressed="true">All 18</button>
+      <button type="button" class="chip" data-f="development" aria-pressed="false">Development suite</button>
+      <button type="button" class="chip" data-f="untouched" aria-pressed="false">Untouched suite</button>
+      <span class="ex-score" id="ex-score" aria-live="polite"></span>
+    </div>
+    <div class="thumbs" id="thumbs" role="listbox" aria-label="Examples"></div>
+
+    <div class="ex" id="ex">
+      <div class="ex-main">
+        <div class="viewer" id="viewer">
+          <img id="v-img" alt="" width="640" height="640" decoding="async">
+          <div class="v-map" id="v-mapwrap"><img id="v-map" alt="" width="640" height="640" decoding="async"></div>
+          <img id="v-gt" class="v-gt" alt="" width="640" height="640" decoding="async">
+          <div class="v-handle" id="v-handle" role="slider" tabindex="0" aria-label="Before and after: drag to compare image and anomaly map" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+          <span class="v-lab v-lab-l">image</span><span class="v-lab v-lab-r">GRADE map</span>
+        </div>
+        <div class="ex-ctl" id="ex-ctl">
+          <div class="guess" id="guess">
+            <span class="g-q">Your call:</span>
+            <button type="button" class="btn g-def" data-g="1">Defective</button>
+            <button type="button" class="btn g-ok" data-g="0">Normal</button>
+            <button type="button" class="link" data-g="-1">Skip, just reveal</button>
+          </div>
+          <div class="tools" id="tools" hidden>
+            <label class="rng"><span>Map opacity</span><input type="range" id="op" min="0" max="100" value="85"></label>
+            <label class="tgl"><input type="checkbox" id="gtt" checked><span>Ground truth</span></label>
+            <button type="button" class="btn next" id="next">Next example <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <aside class="ex-side" id="ex-side" aria-live="polite">
+        <div class="ex-head">
+          <p class="ex-ds" id="ex-ds"></p>
+          <p class="ex-cat" id="ex-cat"></p>
+          <p class="ex-tags"><span class="tag" id="ex-suite"></span><span class="tag ghost" id="ex-n"></span></p>
+        </div>
+        <div class="ex-pre" id="ex-pre">
+          <p class="ex-ask">Defective or normal?</p>
+          <p class="ex-hint">The student has already scored this image. Defects can be scratches, cracks, dents, contamination, or missing and misplaced parts &mdash; sometimes only a few pixels wide.</p>
+        </div>
+        <div class="ex-post" id="ex-post" hidden>
+          <p class="ex-ver"><span id="ex-vlab">GRADE</span><b id="ex-ver"></b></p>
+          <div class="hist" id="ex-hist" role="img"></div>
+          <p class="ex-pct" id="ex-pct"></p>
+          <div class="truth" id="ex-truth"></div>
+          <p class="ex-note" id="ex-note"></p>
+        </div>
+        <div class="ex-key" aria-hidden="true">
+          <p><span class="grad"></span><span class="kl">anomaly map: low &rarr; high</span></p>
+          <p><span class="ring"></span><span class="kl">ground-truth outline</span></p>
+          <p class="kt">After the reveal, drag the handle on the image to compare it with the map.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="tryown">
+      <p><b>Want to try your own image?</b> Run the live demo in Colab &mdash; free, one click on &ldquo;Run all&rdquo;; eight MVTec AD products, heatmap, score and label-free decision.</p>
+      <div class="tryown-b">
+        <a class="btn primary" href="https://colab.research.google.com/github/MSherbinii/grade/blob/main/notebooks/grade_live_demo.ipynb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Open in Colab</a>
+        <a class="btn" href="https://huggingface.co/MSherbinii/grade-demo-mvtec">Model packages</a>
+      </div>
+    </div>
+    <p class="fine">Examples follow a fixed rule: per category the defective image with the median score, plus one logical anomaly, one tiny MVTec AD 2 defect and two normal parts. Score = image score of GRADE (final) within its stream; decision = its label-free operating point. Colour scale per stream (80th to 99.9th percentile). Images from public benchmarks (MVTec AD, VisA, MPDD, BTAD, MVTec AD 2, Real-IAD Variety, KolektorSDD2, Magnetic Tile, DAGM 2007, Eyecandies) under their licences.</p>
+  </div>
+</section>
+
+<!-- ================================================================== RESULTS -->
+<section class="sec" id="results">
+  <div class="wrap wide">
+    <header class="sec-h">
+      <p class="eyebrow">Results</p>
+      <h2>Six untouched datasets, identical images</h2>
+      <p class="lead">Image AUROC. Every baseline was run by the author on the same images, and no method uses a label, a mask or a normal training image of the target product.</p>
+    </header>
+
+    <div class="seg" role="tablist" aria-label="Result views">
+      <button role="tab" id="t-u" aria-controls="p-u" aria-selected="true">Untouched suite</button>
+      <button role="tab" id="t-d" aria-controls="p-d" aria-selected="false" tabindex="-1">Development suite</button>
+    </div>
+
+    <div role="tabpanel" id="p-u" aria-labelledby="t-u">
+      <div class="card chart-card">
+        <div class="c-head">
+          <p class="c-t">Image AUROC per dataset</p>
+          <div class="legend" id="lg-dots"></div>
+          <label class="tgl small"><input type="checkbox" id="show-vlm"><span>VLM teachers</span></label>
+        </div>
+        <div class="chart" id="ch-dots" role="img" aria-label="Dot chart of image AUROC per dataset for GRADE (final), MuSc, AnomalyVFM and AnomalyCLIP"></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="c-head">
+          <p class="c-t">GRADE (final) minus each baseline <span class="muted">&middot; percentage points, paired 95&nbsp;% CI</span></p>
+        </div>
+        <div class="multiples" id="ch-diff" role="img" aria-label="Paired differences with 95 percent confidence intervals: GRADE minus MuSc, minus AnomalyVFM, minus AnomalyCLIP, per dataset and six-set mean"></div>
+        <p class="c-note">Six-set mean: +3.1 [+2.0, +4.3] over MuSc, +3.8 [+3.0, +4.8] over AnomalyVFM, +12.2 [+10.9, +13.5] over AnomalyCLIP. AnomalyVFM is ahead on KolektorSDD2 and Eyecandies, where the VLM is weakest.</p>
+      </div>
+
+      <details class="tbl">
+        <summary><span>Show the full table</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Real-IAD<br>Var-20</th><th>Real-IAD<br>Var-B</th><th>Magnetic<br>Tile</th><th>DAGM</th><th>KSDD2</th><th>Eye-<br>candies</th><th>Mean</th><th>TPR at<br>1&nbsp;% FPR</th></tr></thead>
+            <tbody>
+              <tr><td>AnomalyCLIP<small>zero-shot, annotated aux. data</small></td><td>72.6</td><td>75.8</td><td>70.5</td><td>97.7</td><td>93.9</td><td>65.6</td><td>79.4</td><td>44.8</td></tr>
+              <tr><td>MuSc<small>transductive zero-shot</small></td><td>86.6</td><td>86.5</td><td>82.2</td><td>98.9</td><td>95.5</td><td>81.4</td><td>88.5</td><td>58.8</td></tr>
+              <tr><td>AnomalyVFM<small>zero-shot, synthetic aux. data</small></td><td>85.2</td><td>83.8</td><td>74.5</td><td>99.9</td><td>97.3</td><td>85.8</td><td>87.8</td><td>58.0</td></tr>
+              <tr class="sep"><td>Blind VLM<small>cloud VLM per image</small></td><td>87.3</td><td>85.5</td><td>80.8</td><td>95.7</td><td>86.8</td><td>69.8</td><td>84.3</td><td>51.2</td></tr>
+              <tr><td>Comparative VLM teacher<small>cloud VLM per image</small></td><td>92.9</td><td>91.2</td><td>84.1</td><td>99.9</td><td>94.8</td><td>73.1</td><td>89.3</td><td>60.2</td></tr>
+              <tr><td>ACE teacher<small>cloud VLM per image</small></td><td>95.1</td><td>91.8</td><td>85.9</td><td>99.9</td><td>95.9</td><td>84.3</td><td>92.1</td><td>63.8</td></tr>
+              <tr class="sep"><td>GRADE student (I&ndash;VI)<small>cloud-free student</small></td><td>94.0</td><td>92.8</td><td>85.5</td><td>99.9</td><td>96.2</td><td>80.7</td><td>91.5</td><td>66.1</td></tr>
+              <tr class="ours"><td>GRADE (final)<small>cloud-free student</small></td><td>94.0</td><td>92.9</td><td>85.9</td><td>99.9</td><td>96.2</td><td>80.7</td><td>91.6</td><td>66.7</td></tr>
+              <tr class="ours"><td>GRADE-lite<small>cloud-free student</small></td><td>93.9</td><td>92.7</td><td>85.6</td><td>99.9</td><td>96.2</td><td>79.9</td><td>91.4</td><td>66.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">The six sets were not used for any design decision (Stages I&ndash;VI student: untouched; GRADE (final) and GRADE-lite: design-untouched, scored a second time). 95&nbsp;% CI of the mean of GRADE (final): [90.7, 92.5]. On Eyecandies a weak VLM (blind 69.8) and the fixed fusion pull the strong dense branch (89.8) down to 80.7.</p>
+      </details>
+    </div>
+
+    <div role="tabpanel" id="p-d" aria-labelledby="t-d" hidden>
+      <div class="tiles">
+        <div class="tile"><b>90.8</b><span>image AUROC</span></div>
+        <div class="tile"><b>87.4</b><span>AU-PRO at 0.3</span></div>
+        <div class="tile"><b>70.4</b><span>AU-PRO at 0.05</span></div>
+      </div>
+      <div class="card chart-card">
+        <div class="c-head">
+          <p class="c-t">Label-free operating points vs. an oracle threshold <span class="muted">&middot; F1</span></p>
+          <div class="legend" id="lg-ops"></div>
+        </div>
+        <div class="chart" id="ch-ops" role="img" aria-label="Bar chart: SegF1 34.4 label-free vs 52.1 oracle; ClassF1 76.4 label-free vs 91.1 oracle"></div>
+      </div>
+      <details class="tbl">
+        <summary><span>Show the table</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>27 categories, final protocol</th><th>Image<br>AUROC</th><th>AU-PRO<br>@0.3</th><th>AU-PRO<br>@0.05</th><th>SegF1</th><th>ClassF1</th></tr></thead>
+            <tbody>
+              <tr class="ours"><td>GRADE (final)</td><td>90.8</td><td>87.4</td><td>70.4</td><td>34.4</td><td>76.4</td></tr>
+              <tr><td>GRADE-lite</td><td>91.0</td><td>84.1</td><td>64.8</td><td>33.3</td><td>77.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="fine">The suite on which the design was selected (MVTec AD, VisA, MPDD, BTAD, MVTec AD 2). Pixel metrics at 518&nbsp;px. Under the leakage-safe scene-group protocol MVTec AD 2 drops from 86.0 to 68.2 &mdash; a protocol correction (same-scene siblings no longer leak between folds), not a model change.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== TRUST -->
+<section class="sec alt" id="trust">
+  <div class="wrap wide">
+    <header class="sec-h">
+      <p class="eyebrow">Trust without labels</p>
+      <h2>How far can the visual expert be trusted?</h2>
+      <p class="lead">ACE measures its agreement with the confident VLM verdicts on held-out folds. If the two experts erred independently, the agreement would be the true AUROC, shrunk by how pure the VLM's pseudo-labels are.</p>
+    </header>
+    <div class="card ace">
+      <div class="ace-ctl">
+        <p class="eq">E[<i>w</i>] = &frac12; + <i>J</i>&thinsp;(<i>A</i> &minus; &frac12;), &ensp;<i>J</i> = <i>&pi;</i><sub>+</sub> + <i>&pi;</i><sub>&minus;</sub> &minus; 1</p>
+        <label><span>True visual AUROC <i>A</i></span><output id="o-A">0.85</output><input type="range" id="a-A" min="0.5" max="1" step="0.01" value="0.85"></label>
+        <label><span>Purity of pseudo-positives <i>&pi;</i><sub>+</sub></span><output id="o-pp">0.90</output><input type="range" id="a-pp" min="0" max="1" step="0.01" value="0.90"></label>
+        <label><span>Purity of pseudo-negatives <i>&pi;</i><sub>&minus;</sub></span><output id="o-pn">0.90</output><input type="range" id="a-pn" min="0" max="1" step="0.01" value="0.90"></label>
+        <p class="ace-res" id="a-res" aria-live="polite"></p>
+      </div>
+      <div class="chart ace-ch" id="ch-ace" role="img" aria-label="Expected agreement as a function of the true AUROC for the chosen purities"></div>
+    </div>
+    <p class="fine">Under conditional independence (after Menon et al., 2015). Real experts err together on hard images, so measured agreement is optimistic; it still tracks the true AUROC across categories (Pearson 0.77, Spearman 0.46). The deployed student does not use ACE.</p>
+  </div>
+</section>
+
+<!-- ================================================================== LIMITS -->
+<section class="sec" id="limits">
+  <div class="wrap wide">
+    <header class="sec-h">
+      <p class="eyebrow">Limitations</p>
+      <h2>Where it falls short</h2>
+    </header>
+    <div class="lims">
+      <div class="lim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5M11 9v4M9 11h4"/></svg><h3>Tiny defects</h3><p>Features at patch size 14 do not resolve defects of a few pixels: on MVTec AD 2, defects below 0.05&nbsp;% of the image reach 55.3 image AUROC.</p></div>
+      <div class="lim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 14l3-4 3 2 4-6 2 3"/></svg><h3>Thresholds need confirmation</h3><p>Label-free operating points are useful defaults but stay below an oracle: SegF1 34.4 vs 52.1, ClassF1 76.4 vs 91.1.</p></div>
+      <div class="lim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg><h3>Semantics depend on the VLM</h3><p>Where it is weak, the fixed fusion hurts: Eyecandies 80.7 against 89.8 for the dense branch alone. The teacher also needs a mostly normal stream.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== GET STARTED + CITE -->
+<section class="sec alt" id="cite">
+  <div class="wrap wide">
+    <div class="two">
+      <div>
+        <p class="eyebrow">Get started</p>
+        <h2>Run it in a minute</h2>
+        <div class="code"><button class="copy" type="button" data-copy="code-in">Copy</button><pre id="code-in">pip install \
+  "grade-ad[bedrock] @ git+https://github.com/MSherbinii/grade"
+grade init demo --demo &amp;&amp; cd demo
+grade check &amp;&amp; grade run</pre></div>
+        <p class="fine">Offline demo with a mock VLM. Providers: Amazon Bedrock, OpenAI-compatible servers (vLLM, Ollama, &hellip;) and Google Vertex AI. The released verdict files reproduce the thesis numbers without a VLM call &mdash; see the <a href="docs/">documentation</a>.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Cite</p>
+        <h2>BibTeX</h2>
+        <div class="code"><button class="copy" type="button" data-copy="bibtex">Copy</button><pre id="bibtex">@mastersthesis{elsherbini2027grade,
+  author  = {ElSherbini, Mohamed},
+  title   = {{GRADE}: Generalizable Reliability-Aware
+             Distillation from Expert {VLMs} for
+             Zero-Annotation Industrial Defect Detection},
+  school  = {Friedrich-Alexander-Universit{\"a}t
+             Erlangen-N{\"u}rnberg (FAU), Institute for
+             Factory Automation and Production Systems
+             (FAPS)},
+  type    = {Master's thesis, {M.Sc.} Autonomy
+             Technologies},
+  year    = {2027},
+  address = {Erlangen, Germany},
+  note    = {Supervisors: Dr.-Ing. Tim Raffin and
+             Prof. Dr.-Ing. J{\"o}rg Franke (FAPS)}
+}</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap wide foot-in">
+    <p>Carried out at the Institute for Factory Automation and Production Systems (FAPS), Friedrich-Alexander-Universit&auml;t Erlangen-N&uuml;rnberg. Thanks to Dr.-Ing. Tim Raffin and Prof. Dr.-Ing. J&ouml;rg Franke for their supervision, and to the authors of the public benchmarks and open models this work builds on.</p>
+    <p>Code under the MIT licence; datasets and model weights keep their own licences. This page loads no external resources; the live demo opens in Google Colab. <a href="https://github.com/MSherbinii/grade">Code</a> &middot; <a href="docs/">Docs</a> &middot; <a href="docs/citation/">Citation</a></p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+</body>
+</html>
