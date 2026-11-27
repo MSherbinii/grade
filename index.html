@@ -11,7 +11,6 @@
 <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233f7d1c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2397C139'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="static/explore/x/t_q.webp" type="image/webp">
 <link rel="stylesheet" href="static/css/style.css">
 <script>(function(){try{var s=localStorage.getItem("grade-theme");var d=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){}})();</script>
 <script src="static/js/main.js" defer></script>
@@ -63,68 +62,11 @@
     </div>
   </div>
 
-  <!-- ---------------------------------------------------------- teaser -->
+  <!-- ---------------------------------------------------------- motion hero -->
   <div class="wrap wide">
-    <figure class="teaser" id="teaser" aria-label="Animation: how GRADE works in four steps">
-      <div class="scenes">
-        <div class="scene" data-s="0">
-          <p class="sc-h"><span>1</span>Unlabelled stream</p>
-          <div class="sc-v">
-            <div class="stream">
-              <img src="static/explore/x/t_s0.webp" alt="" width="160" height="160" class="th" style="--i:0">
-              <img src="static/explore/x/t_s1.webp" alt="" width="160" height="160" class="th ok" style="--i:1">
-              <img src="static/explore/x/t_s2.webp" alt="" width="160" height="160" class="th" style="--i:2">
-              <img src="static/explore/x/t_s3.webp" alt="" width="160" height="160" class="th ok" style="--i:3">
-              <img src="static/explore/x/t_s4.webp" alt="" width="160" height="160" class="th" style="--i:4">
-              <img src="static/explore/x/t_s5.webp" alt="" width="160" height="160" class="th" style="--i:5">
-              <img src="static/explore/x/t_s6.webp" alt="" width="160" height="160" class="th" style="--i:6">
-              <img src="static/explore/x/t_s7.webp" alt="" width="160" height="160" class="th ok" style="--i:7">
-            </div>
-          </div>
-          <p class="sc-c">Normal and defective parts, mixed. No labels.<br><b class="certnote">Two experts agree on three normals.</b></p>
-        </div>
-        <div class="scene" data-s="1">
-          <p class="sc-h"><span>2</span>Compare with the VLM</p>
-          <div class="sc-v compare">
-            <div class="refs">
-              <img src="static/explore/x/t_r0.webp" alt="" width="200" height="200">
-              <img src="static/explore/x/t_r1.webp" alt="" width="200" height="200">
-            </div>
-            <div class="vs" aria-hidden="true">vs</div>
-            <img class="query" src="static/explore/x/t_q.webp" alt="" width="200" height="200">
-          </div>
-          <p class="sc-c">The VLM sees the query next to two certified normals.<br><b class="verdict">Verdict: defective</b></p>
-        </div>
-        <div class="scene" data-s="2">
-          <p class="sc-h"><span>3</span>Distil</p>
-          <div class="sc-v distil" aria-hidden="true">
-            <div class="net">
-              <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
-              <div class="heads"><i></i><i></i></div>
-            </div>
-            <div class="targets"><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <p class="sc-c">A small student learns the verdicts and dense maps, out of fold.</p>
-        </div>
-        <div class="scene" data-s="3">
-          <p class="sc-h"><span>4</span>Deploy alone</p>
-          <div class="sc-v deploy">
-            <div class="dimg">
-              <img src="static/explore/x/t_d.webp" alt="" width="200" height="200">
-              <img class="dmap" src="static/explore/x/t_dmap.webp" alt="" width="200" height="200">
-            </div>
-            <div class="meter" aria-hidden="true"><span></span></div>
-          </div>
-          <p class="sc-c">One image in, anomaly map and score out.<br><b class="novlm">No VLM &middot; 46&ndash;60 ms</b></p>
-        </div>
-      </div>
-      <figcaption class="t-foot">
-        <div class="t-prog" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i><i data-s="3"></i></div>
-        <button class="icon-btn small" id="t-play" type="button" aria-label="Pause animation">
-          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>
-          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </figcaption>
+    <figure class="motion" id="motion" role="img" aria-label="Animation: an unlabelled stream of parts glides along a conveyor; parts certified as normal float up to a reference shelf; each part is compared by the VLM next to two certified references; the evidence streams into a small student, which then inspects new parts alone and overlays an anomaly map.">
+      <div class="mo-stage" id="mo-stage"></div>
+      <noscript><img src="static/fig/teaser.webp" alt="GRADE in one picture (thesis teaser figure)" width="1200" height="539"></noscript>
     </figure>
   </div>
 
@@ -151,99 +93,67 @@
   <div class="wrap wide">
     <header class="sec-h">
       <p class="eyebrow">How it works</p>
-      <h2>Three steps, seven stages</h2>
-      <p class="lead">The VLM works only inside the offline teacher. Click a stage to see what it does and its key number.</p>
+      <h2>One architecture, seven stages</h2>
+      <p class="lead">The VLM works only inside the offline teacher (Stages I&ndash;V); the deployed student (VI&ndash;VII) runs alone. Click any figure to zoom.</p>
     </header>
 
-    <div class="arch" id="arch">
-      <div class="band b-teacher"><span>Offline teacher &middot; once per stream &middot; uses the VLM</span></div>
-      <div class="band b-student"><span>Deployed student &middot; per image &middot; no VLM</span></div>
-
-      <div class="node n-in">
-        <div class="mini-grid" aria-hidden="true">
-          <img src="static/explore/x/t_s0.webp" alt="" width="160" height="160" loading="lazy">
-          <img src="static/explore/x/t_s2.webp" alt="" width="160" height="160" loading="lazy">
-          <img src="static/explore/x/t_s4.webp" alt="" width="160" height="160" loading="lazy">
-          <img src="static/explore/x/t_s5.webp" alt="" width="160" height="160" loading="lazy">
-        </div>
-        <div class="n-txt"><p class="n-t">Unlabelled stream</p><p class="n-s">+ product name</p></div>
-      </div>
-
-      <svg class="flow f1" viewBox="0 0 40 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H34"/><path class="hd" d="M32 1l7 5-7 5"/></svg>
-
-      <div class="step" data-step="0">
-        <p class="st-k">1</p>
-        <h3>Certify normals</h3>
-        <div class="chips" role="group" aria-label="Stages of step 1">
-          <button type="button" data-st="0" aria-pressed="false"><b>I</b> Recurrence</button>
-          <button type="button" data-st="1" aria-pressed="false"><b>II</b> Certification</button>
-        </div>
-        <div class="viz v-cert" aria-hidden="true">
-          <div class="expert e-rec" data-part="0"><svg viewBox="0 0 24 24"><path d="M4 18l4-6 4 3 4-7 4 4"/></svg><span>Recurrence</span></div>
-          <div class="plus">&times;</div>
-          <div class="expert e-vlm" data-part="1"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/></svg><span>Blind VLM</span></div>
-          <div class="arrow-d"></div>
-          <div class="certs"><img src="static/explore/x/t_s1.webp" alt="" width="160" height="160" loading="lazy"><img src="static/explore/x/t_s3.webp" alt="" width="160" height="160" loading="lazy"><img src="static/explore/x/t_s7.webp" alt="" width="160" height="160" loading="lazy"></div>
-          <p class="v-l">certified normals</p>
-        </div>
-      </div>
-
-      <svg class="flow f2" viewBox="0 0 40 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H34"/><path class="hd" d="M32 1l7 5-7 5"/></svg>
-
-      <div class="step" data-step="1">
-        <p class="st-k">2</p>
-        <h3>Compare &amp; remember</h3>
-        <div class="chips" role="group" aria-label="Stages of step 2">
-          <button type="button" data-st="2" aria-pressed="true" class="key"><b>III</b> Comparison</button>
-          <button type="button" data-st="3" aria-pressed="false"><b>IV</b> Memory</button>
-          <button type="button" data-st="4" aria-pressed="false"><b>V</b> ACE</button>
-        </div>
-        <div class="viz v-cmp" aria-hidden="true">
-          <div class="cmp" data-part="2">
-            <div class="refs2"><img src="static/explore/x/t_r0.webp" alt="" width="200" height="200" loading="lazy"><img src="static/explore/x/t_r1.webp" alt="" width="200" height="200" loading="lazy"></div>
-            <img class="q2" src="static/explore/x/t_q.webp" alt="" width="200" height="200" loading="lazy">
-            <span class="tag">VLM verdict</span>
-          </div>
-          <div class="mem" data-part="3"><img src="static/explore/x/t_dmap.webp" alt="" width="200" height="200" loading="lazy"><span>memory map</span></div>
-          <div class="aceg" data-part="4"><svg viewBox="0 0 48 28"><path d="M4 24a20 20 0 0 1 40 0"/><path class="nd" d="M24 24 35 11"/></svg><span>trust audit</span></div>
-        </div>
-      </div>
-
-      <svg class="flow f3" viewBox="0 0 40 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H34"/><path class="hd" d="M32 1l7 5-7 5"/></svg>
-
-      <div class="step s-student" data-step="2">
-        <p class="st-k">3</p>
-        <h3>Distil &amp; deploy</h3>
-        <div class="chips" role="group" aria-label="Stages of step 3">
-          <button type="button" data-st="5" aria-pressed="false"><b>VI</b> Student</button>
-          <button type="button" data-st="6" aria-pressed="false"><b>VII</b> Final system</button>
-        </div>
-        <div class="viz v-stu" aria-hidden="true">
-          <div class="stack" data-part="5">
-            <div class="blk fz">DINOv2 <small>frozen</small></div>
-            <div class="hds"><div class="blk">image heads</div><div class="blk">dense heads</div></div>
-          </div>
-          <div class="out" data-part="6">
-            <div class="o-img"><img src="static/explore/x/t_d.webp" alt="" width="200" height="200" loading="lazy"><img class="o-map" src="static/explore/x/t_dmap.webp" alt="" width="200" height="200" loading="lazy"></div>
-            <div class="o-txt"><b>score</b><span>map &middot; thresholds</span></div>
-          </div>
-        </div>
-      </div>
+    <div class="figtabs" role="tablist" aria-label="Overview figure">
+      <button type="button" role="tab" aria-selected="true" data-fig="overview">Full architecture</button>
+      <button type="button" role="tab" aria-selected="false" data-fig="teaser">In one picture</button>
+    </div>
+    <div class="plate big" id="ov-plate">
+      <div class="fig-scroll"><button class="zoomable" type="button" data-zoom aria-label="Zoom the overview figure">
+        <img class="fig-img" src="static/fig/overview.webp" srcset="static/fig/overview.webp 1200w, static/fig/overview@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="779" alt="GRADE architecture (thesis Fig. 4.1): the offline teacher with Stages I to V on the unlabelled stream and the deployed student with Stages VI and VII." loading="lazy" decoding="async" id="ov-img">
+      </button></div>
+      <p class="fig-cap" id="ov-cap">Thesis Fig.&nbsp;4.1 &middot; offline teacher (I&ndash;V, uses the VLM) and deployed student (VI&ndash;VII, no VLM).</p>
+      <p class="swipe-hint" aria-hidden="true">Tap to zoom &middot; swipe to pan</p>
     </div>
 
-    <div class="archcap" id="archcap" aria-live="polite">
-      <div class="ac-txt"><p class="ac-k" id="ac-k"></p><p id="ac-p"></p></div>
-      <div class="ac-num"><b id="ac-n"></b><span id="ac-l"></span></div>
+    <div class="stagebar" role="tablist" aria-label="Stages">
+      <div class="sb-group"><span class="sb-l">Offline teacher</span><div class="sb-btns">
+        <button type="button" role="tab" data-st="0" aria-selected="false"><b>I</b>Recurrence</button>
+        <button type="button" role="tab" data-st="1" aria-selected="false"><b>II</b>Certification</button>
+        <button type="button" role="tab" data-st="2" aria-selected="true" class="key"><b>III</b>Comparison</button>
+        <button type="button" role="tab" data-st="3" aria-selected="false"><b>IV</b>Memory</button>
+        <button type="button" role="tab" data-st="4" aria-selected="false"><b>V</b>ACE</button>
+      </div></div>
+      <div class="sb-group stu"><span class="sb-l">Deployed student</span><div class="sb-btns">
+        <button type="button" role="tab" data-st="5" aria-selected="false"><b>VI</b>Student</button>
+        <button type="button" role="tab" data-st="6" aria-selected="false"><b>VII</b>Final system</button>
+      </div></div>
+    </div>
+
+    <div class="stagepanel" id="stagepanel">
+      <div class="plate">
+        <div class="fig-scroll"><button class="zoomable" type="button" data-zoom aria-label="Zoom the stage figure">
+          <img class="fig-img" src="static/fig/stage_comparative.webp" srcset="static/fig/stage_comparative.webp 1200w, static/fig/stage_comparative@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="535" alt="Stage III: self-certified comparative inspection (thesis figure)." loading="lazy" decoding="async" id="st-img">
+        </button></div>
+        <p class="swipe-hint" aria-hidden="true">Tap to zoom &middot; swipe to pan</p>
+      </div>
+      <div class="archcap" id="archcap" aria-live="polite">
+        <div class="ac-txt"><p class="ac-k" id="ac-k"></p><p id="ac-p"></p></div>
+        <div class="ac-num"><b id="ac-n"></b><span id="ac-l"></span></div>
+      </div>
     </div>
     <template id="stages">
-      <div data-t="Stage I &middot; Recurrence" data-n="80.5" data-l="image AUROC on the development suite, without any VLM">Patches that do not recur in the rest of the stream are suspicious. Lower-tail distances to all other images give a map, candidate regions and a first label-free ranking.</div>
-      <div data-t="Stage II &middot; Certification" data-n="2 experts" data-l="with different failure modes must agree before an image becomes a reference">A blind VLM gate and region checks across views, together with the recurrence evidence, certify normal references from the contaminated stream. &ldquo;Certified&rdquo; is operational, not a statistical purity guarantee.</div>
-      <div data-t="Stage III &middot; Self-certified comparative inspection" data-n="69.4 &rarr; 89.1" data-l="logical-anomaly AUROC on MVTec LOCO AD, blind vs. comparative">The key step: the VLM judges each image next to two certified normals from other folds, which gives it the product-specific reference it lacks on its own.</div>
-      <div data-t="Stage IV &middot; Reference memory" data-n="92.8" data-l="image AUROC of the dense branch distilled from this memory, six untouched sets">A dense nearest-neighbour map against the images the comparative VLM finds most normal: a visual expert that localises, and the source of the dense supervision.</div>
-      <div data-t="Stage V &middot; Agreement-calibrated evidence (ACE)" data-n="r = 0.77" data-l="Pearson correlation of the label-free agreement with the true AUROC">Gauges without labels how far the visual expert can be trusted. It is optimistic and a teacher-level audit: the deployed student does not use it.</div>
-      <div data-t="Stage VI &middot; The student" data-n="91.5" data-l="mean image AUROC of the Stages I&ndash;VI student, six untouched sets">A frozen DINOv2 with small ridge, patch and dense heads, trained out of fold on the comparative verdicts and the dense memory maps. Pseudo-boxes were weak supervision; dense maps transfer.</div>
-      <div data-t="Stage VII &middot; Final system" data-n="46&ndash;60 ms" data-l="per image up to 900&times;900 px on one GPU, no VLM call">Group-aware folds keep near-duplicates together, a two-scale branch handles images above 1200&nbsp;px, and label-free operating points give thresholds without validation data.</div>
+      <div data-f="stage_recurrence" data-h="407" data-t="Stage I &middot; Recurrence" data-n="80.5" data-l="image AUROC on the development suite, without any VLM">Patches that do not recur in the rest of the stream are suspicious. Lower-tail distances to all other images give a map, candidate regions and a first label-free ranking.</div>
+      <div data-f="stage_certification" data-h="554" data-t="Stage II &middot; Certification" data-n="2 experts" data-l="with different failure modes must agree before an image becomes a reference">A blind VLM gate and region checks across views, together with the recurrence evidence, certify normal references from the contaminated stream. &ldquo;Certified&rdquo; is operational, not a statistical purity guarantee.</div>
+      <div data-f="stage_comparative" data-h="535" data-t="Stage III &middot; Self-certified comparative inspection" data-n="69.4 &rarr; 89.1" data-l="logical-anomaly AUROC on MVTec LOCO AD, blind vs. comparative">The key step: the VLM judges each image next to two certified normals from other folds, which gives it the product-specific reference it lacks on its own.</div>
+      <div data-f="stage_memory_ace" data-h="401" data-t="Stage IV &middot; Reference memory" data-n="92.8" data-l="image AUROC of the dense branch distilled from this memory, six untouched sets">A dense nearest-neighbour map against the images the comparative VLM finds most normal: a visual expert that localises, and the source of the dense supervision.</div>
+      <div data-f="stage_memory_ace" data-h="401" data-t="Stage V &middot; Agreement-calibrated evidence (ACE)" data-n="r = 0.77" data-l="Pearson correlation of the label-free agreement with the true AUROC">Gauges without labels how far the visual expert can be trusted. It is optimistic and a teacher-level audit: the deployed student does not use it.</div>
+      <div data-f="student" data-h="498" data-t="Stage VI &middot; The student" data-n="91.5" data-l="mean image AUROC of the Stages I&ndash;VI student, six untouched sets">A frozen DINOv2 with small ridge, patch and dense heads, trained out of fold on the comparative verdicts and the dense memory maps. Pseudo-boxes were weak supervision; dense maps transfer.</div>
+      <div data-f="stage_vii" data-h="482" data-t="Stage VII &middot; Final system" data-n="46&ndash;60 ms" data-l="per image up to 900&times;900 px on one GPU, no VLM call">Group-aware folds keep near-duplicates together, a two-scale branch handles images above 1200&nbsp;px, and label-free operating points give thresholds without validation data.</div>
     </template>
+
+    <details class="protocol">
+      <summary><span>How the evaluation keeps labels and test images apart</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="plate">
+        <div class="fig-scroll"><button class="zoomable" type="button" data-zoom aria-label="Zoom the protocol figure">
+          <img class="fig-img" src="static/fig/protocol.webp" srcset="static/fig/protocol.webp 1200w, static/fig/protocol@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="725" alt="Evaluation protocol (thesis figure): cross-fitting, label guard and pre-registered suites." loading="lazy" decoding="async">
+        </button></div>
+        <p class="fig-cap">Cross-fitting, label guard and pre-registered suites: every quantity used for an image in fold <i>k</i> comes from the other folds, and labels are read only by the evaluation code.</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -493,5 +403,15 @@
   </div>
 </footer>
 <div class="tip" id="tip" role="tooltip" hidden></div>
+<dialog class="lightbox" id="lightbox" aria-label="Figure viewer">
+  <div class="lb-view" id="lb-view"><img id="lb-img" alt="" draggable="false"></div>
+  <div class="lb-bar">
+    <button type="button" class="icon-btn" id="lb-out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button type="button" class="icon-btn" id="lb-fit" aria-label="Fit to screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button type="button" class="icon-btn" id="lb-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button type="button" class="icon-btn" id="lb-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <p class="lb-hint">Scroll or pinch to zoom &middot; drag to pan &middot; Esc to close</p>
+</dialog>
 </body>
 </html>
