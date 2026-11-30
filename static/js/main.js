@@ -313,9 +313,9 @@
     { k: "clip", n: "AnomalyCLIP", c: "var(--s-clip)", sh: "triangle", v: [72.6, 75.8, 70.5, 97.7, 93.9, 65.6, 79.4] },
     { k: "vfm", n: "AnomalyVFM", c: "var(--s-vfm)", sh: "diamond", v: [85.2, 83.8, 74.5, 99.9, 97.3, 85.8, 87.8] },
     { k: "musc", n: "MuSc", c: "var(--s-musc)", sh: "square", v: [86.6, 86.5, 82.2, 98.9, 95.5, 81.4, 88.5] },
-    { k: "blind", n: "Blind VLM", c: "var(--s-vlm)", sh: "circle", hollow: true, vlm: true, v: [87.3, 85.5, 80.8, 95.7, 86.8, 69.8, 84.3] },
-    { k: "comp", n: "Comparative VLM", c: "var(--s-vlm)", sh: "square", hollow: true, vlm: true, v: [92.9, 91.2, 84.1, 99.9, 94.8, 73.1, 89.3] },
-    { k: "grade", n: "GRADE (final)", c: "var(--s-grade)", sh: "circle", big: true, v: [94.0, 92.9, 85.9, 99.9, 96.2, 80.7, 91.6] }
+    { k: "blind", n: "Blind VLM", c: "var(--s-vlm)", sh: "circle", hollow: true, vlm: true, v: [88.8, 87.3, 83.3, 93.9, 96.6, 75.5, 87.6] },
+    { k: "comp", n: "Comparative VLM", c: "var(--s-vlm)", sh: "square", hollow: true, vlm: true, v: [92.2, 91.1, 84.1, 99.9, 94.8, 74.9, 89.5] },
+    { k: "grade", n: "GRADE (final)", c: "var(--s-grade)", sh: "circle", big: true, v: [93.4, 92.4, 85.9, 99.9, 96.2, 78.9, 91.1] }
   ];
   var showVLM = false;
 
@@ -337,7 +337,7 @@
       o += '<text class="lbl' + (i === 6 ? " mean" : "") + '" x="0" y="' + (y + 4.5) + '">' + esc(narrow ? ROWS_S[i] : rn) + "</text>";
       o += '<line class="span" x1="' + X(Math.min.apply(null, vs)) + '" x2="' + X(Math.max.apply(null, vs)) + '" y1="' + y + '" y2="' + y + '"/>';
       ser.forEach(function (s) { o += marker(s.sh, X(s.v[i]), y, s.big ? 7 : 5.5, s.c, s.hollow); });
-      if (i === 6) o += '<text class="val" x="' + (X(ser[ser.length - 1].v[6]) + 12) + '" y="' + (y + 4.5) + '">91.6</text>';
+      if (i === 6) o += '<text class="val" x="' + (X(ser[ser.length - 1].v[6]) + 12) + '" y="' + (y + 4.5) + '">91.1</text>';
       var tipH = "<b>" + esc(rn) + "</b><br>" + ser.slice().reverse().map(function (s) { return esc(s.n) + " " + f1(s.v[i]); }).join(" &middot; ");
       o += '<rect class="hit" x="0" y="' + (y - RH / 2) + '" width="' + W + '" height="' + RH + '" data-tip="' + esc(tipH) + '" tabindex="0" aria-label="' + esc(rn) + '"/>';
     });
@@ -347,9 +347,9 @@
   }
 
   var DIFF = [
-    { n: "vs MuSc", m: [3.1, 2.0, 4.3], r: [[7.4, 5.8, 8.9], [6.4, 5.1, 7.5], [3.7, .9, 6.2], [1.0, .8, 1.4], [.7, -1.8, 3.3], [-.7, -6.2, 4.9]] },
-    { n: "vs AnomalyVFM", m: [3.8, 3.0, 4.8], r: [[8.8, 7.6, 10.0], [9.1, 7.8, 10.5], [11.4, 9.6, 13.2], [0, -.1, .2], [-1.1, -2.9, .2], [-5.1, -10.1, -.1]] },
-    { n: "vs AnomalyCLIP", m: [12.2, 10.9, 13.5], r: [[21.4, 19.6, 23.2], [17.1, 15.2, 18.8], [15.4, 12.2, 18.3], [2.2, 1.7, 2.7], [2.3, -1.2, 5.6], [15.1, 9.5, 21.1]] }
+    { n: "vs MuSc", m: [2.6, 1.4, 3.7], r: [[6.8, 5.3, 8.3], [5.9, 4.6, 7.1], [3.7, 1.0, 6.2], [1.0, .8, 1.4], [.7, -1.8, 3.3], [-2.5, -8.5, 3.1]] },
+    { n: "vs AnomalyVFM", m: [3.3, 2.4, 4.3], r: [[8.2, 7.0, 9.4], [8.6, 7.2, 10.0], [11.4, 9.6, 13.2], [0, -.1, .2], [-1.1, -2.8, .2], [-6.9, -12.2, -1.8]] },
+    { n: "vs AnomalyCLIP", m: [11.7, 10.5, 13.1], r: [[20.8, 19.0, 22.6], [16.6, 14.8, 18.5], [15.4, 12.3, 18.4], [2.2, 1.7, 2.7], [2.3, -1.2, 5.7], [13.3, 7.6, 19.2]] }
   ];
   function diffPanel(d, W, withLabels) {
     var L = withLabels ? 92 : 8, R = 40, T = 26, RH = 30, GAP = 12, H = T + RH * 7 + GAP + 6;
@@ -389,7 +389,7 @@
   function ops() {
     var box = $("#ch-ops"); if (!box) return;
     var W = Math.max(300, box.clientWidth), L = 70, R = 44, T = 10, BH = 18, G = 6, RG = 26;
-    var rows = [["SegF1", 34.4, 52.1], ["ClassF1", 76.4, 91.1]];
+    var rows = [["SegF1", 34.7, 52.1], ["ClassF1", 76.6, 91.1]];
     var H = T + rows.length * (2 * BH + G) + (rows.length - 1) * RG + 26;
     var X = function (v) { return L + v / 100 * (W - L - R); };
     var o = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '"><g class="grid">';

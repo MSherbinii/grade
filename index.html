@@ -73,16 +73,16 @@
   <div class="wrap">
     <p class="tldr">An unlabelled production stream and a product name are enough. A VLM inspects each image <em>next to normal references certified from the stream itself</em>, and a small student learns its evidence&nbsp;&mdash; then runs alone.</p>
     <div class="stats">
-      <div class="stat"><b>91.6</b><span>mean image AUROC on six untouched datasets</span></div>
-      <div class="stat"><b>+3.1</b><span>over MuSc on identical images <small>paired 95&nbsp;% CI [+2.0, +4.3]</small></span></div>
+      <div class="stat"><b>91.1</b><span>mean image AUROC on six untouched datasets</span></div>
+      <div class="stat"><b>+2.6</b><span>over MuSc on identical images <small>paired 95&nbsp;% CI [+1.4, +3.7]</small></span></div>
       <div class="stat"><b>0</b><span>labels, masks or normal training images</span></div>
     </div>
     <details class="abstract">
       <summary><span>Read the abstract</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="abs-body">
         <p>Automated visual inspection decides for every manufactured part whether it may leave the production line. Learned inspection systems need labelled defects or curated defect-free images, yet after a product changeover only unlabelled production images exist, an unknown and sometimes large share of them defective. Vision-language models know what defects look like, but they judge unreliably, do not know the intended appearance of a specific product and are too slow and costly for inline use; visual zero-shot detectors assume that frequent structures are normal and fail when defects recur or concern the composition of a part. To our knowledge, no published method estimates per product, from the contaminated stream, how far a dense visual detector can be trusted relative to a vision-language model.</p>
-        <p>This thesis presents GRADE, which uses a frozen vision-language model only offline, as a reliability-aware teacher on the unlabelled stream, and distils its evidence into a cloud-free real-time student. Normal references are certified from the stream by the agreement of two experts with different failure modes, and the language model judges each image next to references from other folds; on MVTec LOCO AD this comparison raises the area under the receiver operating characteristic curve (AUROC) for logical anomalies from 69.4 to 89.1. At teacher level, an agreement test on held-out folds gauges without labels how far a visual memory expert can be trusted; a proposition relates this agreement to the expert's true AUROC under conditional independence, and although positively dependent errors make it optimistic, it tracks the expert's accuracy across categories (Pearson 0.77, Spearman 0.46). Pseudo-boxes proved weak supervision (box average precision 21.2&nbsp;% against 66.8&nbsp;% with ground-truth boxes); the deployed student instead distils the comparative verdicts and the dense memory maps and returns an image score, an anomaly map and label-free operating points, with a forward path of 46 to 60&nbsp;ms per image of up to 900&times;900 pixels on one GPU (exported predictor: median 80&nbsp;ms over the 27 development categories, including large images).</p>
-        <p>All design decisions were made on these categories under time-stamped rules. On six generalisation sets untouched for it, the student of Stages I to VI reaches a mean image AUROC of 91.5, against 88.5 for MuSc and 87.8 for AnomalyVFM on identical images. The final system, frozen before it was scored on this design-untouched suite, reaches 91.6: it equals the student on image AUROC and adds label-free operating points, two-scale localisation on large images and leakage-safe cross-fitting on MVTec AD 2. Thus, cross-fitted certification between experts can take the place of target annotation for image-level detection and localisation on the tested benchmarks, whereas label-free operating points need operator confirmation and feature resolution limits the detection of defects of a few pixels.</p>
+        <p>This thesis presents GRADE, which uses a frozen vision-language model only offline, as a reliability-aware teacher on the unlabelled stream, and distils its evidence into a cloud-free real-time student. Normal references are certified in the stream when recurrence and the language model agree, and the language model judges each image next to references from other folds; on MVTec LOCO AD this comparison raises the area under the receiver operating characteristic curve (AUROC) for logical anomalies from 76.5 for the language model alone to 88.2. At teacher level, an agreement test on held-out folds gauges without labels how far a visual memory expert can be trusted; a proposition relates this agreement to the expert&rsquo;s true AUROC under conditional independence, and although positively dependent errors make it optimistic, it tracks the expert&rsquo;s accuracy across categories (Pearson 0.75, Spearman 0.58). Pseudo-boxes proved weak supervision (box average precision 21.2&nbsp;% against 66.8&nbsp;% with ground-truth boxes); the deployed student instead distils the comparative verdicts and the dense memory maps and returns an image score, an anomaly map and label-free operating points, with a forward path of 46&ndash;60 ms per image of up to 900 &times; 900 pixels on one GPU (exported predictor: median 80 ms).</p>
+        <p>All design decisions were made on these categories under time-stamped rules. On six generalisation sets untouched for it, the student of Stages I to VI reaches a mean image AUROC of 91.0, against 88.5 for MuSc and 87.8 for AnomalyVFM on identical images. The final system, frozen before it was scored on this design-untouched suite, reaches 91.1: it equals the student on image AUROC (paired +0.1) and adds label-free operating points, two-scale localisation on large images and group-aware cross-fitting on MVTec AD 2. Thus, cross-fitted certification can take the place of target annotation for image-level detection and localisation on the tested benchmarks, whereas label-free operating points need operator confirmation and feature resolution limits the detection of defects of a few pixels.</p>
       </div>
     </details>
   </div>
@@ -138,10 +138,10 @@
     <template id="stages">
       <div data-f="stage_recurrence" data-h="407" data-t="Stage I &middot; Recurrence" data-n="80.5" data-l="image AUROC on the development suite, without any VLM">Patches that do not recur in the rest of the stream are suspicious. Lower-tail distances to all other images give a map, candidate regions and a first label-free ranking.</div>
       <div data-f="stage_certification" data-h="554" data-t="Stage II &middot; Certification" data-n="2 experts" data-l="with different failure modes must agree before an image becomes a reference">A blind VLM gate and region checks across views, together with the recurrence evidence, certify normal references from the contaminated stream. &ldquo;Certified&rdquo; is operational, not a statistical purity guarantee.</div>
-      <div data-f="stage_comparative" data-h="535" data-t="Stage III &middot; Self-certified comparative inspection" data-n="69.4 &rarr; 89.1" data-l="logical-anomaly AUROC on MVTec LOCO AD, blind vs. comparative">The key step: the VLM judges each image next to two certified normals from other folds, which gives it the product-specific reference it lacks on its own.</div>
-      <div data-f="stage_memory_ace" data-h="401" data-t="Stage IV &middot; Reference memory" data-n="92.8" data-l="image AUROC of the dense branch distilled from this memory, six untouched sets">A dense nearest-neighbour map against the images the comparative VLM finds most normal: a visual expert that localises, and the source of the dense supervision.</div>
-      <div data-f="stage_memory_ace" data-h="401" data-t="Stage V &middot; Agreement-calibrated evidence (ACE)" data-n="r = 0.77" data-l="Pearson correlation of the label-free agreement with the true AUROC">Gauges without labels how far the visual expert can be trusted. It is optimistic and a teacher-level audit: the deployed student does not use it.</div>
-      <div data-f="student" data-h="498" data-t="Stage VI &middot; The student" data-n="91.5" data-l="mean image AUROC of the Stages I&ndash;VI student, six untouched sets">A frozen DINOv2 with small ridge, patch and dense heads, trained out of fold on the comparative verdicts and the dense memory maps. Pseudo-boxes were weak supervision; dense maps transfer.</div>
+      <div data-f="stage_comparative" data-h="535" data-t="Stage III &middot; Self-certified comparative inspection" data-n="76.5 &rarr; 88.2" data-l="logical-anomaly AUROC on MVTec LOCO AD, blind VLM on every image vs. comparative">The key step: the VLM judges each image next to two certified normals from other folds, which gives it the product-specific reference it lacks on its own.</div>
+      <div data-f="stage_memory_ace" data-h="401" data-t="Stage IV &middot; Reference memory" data-n="+1.4" data-l="image AUROC gained by letting the VLM choose the memory (vs. recurrence alone), six untouched sets">A dense nearest-neighbour map against the images the comparative VLM finds most normal: a visual expert that localises, and the source of the dense supervision.</div>
+      <div data-f="stage_memory_ace" data-h="401" data-t="Stage V &middot; Agreement-calibrated evidence (ACE)" data-n="r = 0.75" data-l="Pearson correlation of the label-free agreement with the true AUROC">Gauges without labels how far the visual expert can be trusted. It is optimistic and a teacher-level audit: the deployed student does not use it.</div>
+      <div data-f="student" data-h="498" data-t="Stage VI &middot; The student" data-n="91.0" data-l="mean image AUROC of the Stages I&ndash;VI student, six untouched sets">A frozen DINOv2 with small ridge, patch and dense heads, trained out of fold on the comparative verdicts and the dense memory maps. Pseudo-boxes were weak supervision; dense maps transfer.</div>
       <div data-f="stage_vii" data-h="482" data-t="Stage VII &middot; Final system" data-n="46&ndash;60 ms" data-l="per image up to 900&times;900 px on one GPU, no VLM call">Group-aware folds keep near-duplicates together, a two-scale branch handles images above 1200&nbsp;px, and label-free operating points give thresholds without validation data.</div>
     </template>
 
@@ -264,7 +264,7 @@
           <p class="c-t">GRADE (final) minus each baseline <span class="muted">&middot; percentage points, paired 95&nbsp;% CI</span></p>
         </div>
         <div class="multiples" id="ch-diff" role="img" aria-label="Paired differences with 95 percent confidence intervals: GRADE minus MuSc, minus AnomalyVFM, minus AnomalyCLIP, per dataset and six-set mean"></div>
-        <p class="c-note">Six-set mean: +3.1 [+2.0, +4.3] over MuSc, +3.8 [+3.0, +4.8] over AnomalyVFM, +12.2 [+10.9, +13.5] over AnomalyCLIP. AnomalyVFM is ahead on KolektorSDD2 and Eyecandies, where the VLM is weakest.</p>
+        <p class="c-note">Six-set mean: +2.6 [+1.4, +3.7] over MuSc, +3.3 [+2.4, +4.3] over AnomalyVFM, +11.7 [+10.5, +13.1] over AnomalyCLIP. AnomalyVFM is ahead on KolektorSDD2 and Eyecandies, where the VLM is weakest.</p>
       </div>
 
       <details class="tbl">
@@ -276,12 +276,12 @@
               <tr><td>AnomalyCLIP<small>zero-shot, annotated aux. data</small></td><td>72.6</td><td>75.8</td><td>70.5</td><td>97.7</td><td>93.9</td><td>65.6</td><td>79.4</td><td>44.8</td></tr>
               <tr><td>MuSc<small>transductive zero-shot</small></td><td>86.6</td><td>86.5</td><td>82.2</td><td>98.9</td><td>95.5</td><td>81.4</td><td>88.5</td><td>58.8</td></tr>
               <tr><td>AnomalyVFM<small>zero-shot, synthetic aux. data</small></td><td>85.2</td><td>83.8</td><td>74.5</td><td>99.9</td><td>97.3</td><td>85.8</td><td>87.8</td><td>58.0</td></tr>
-              <tr class="sep"><td>Blind VLM<small>cloud VLM per image</small></td><td>87.3</td><td>85.5</td><td>80.8</td><td>95.7</td><td>86.8</td><td>69.8</td><td>84.3</td><td>51.2</td></tr>
-              <tr><td>Comparative VLM teacher<small>cloud VLM per image</small></td><td>92.9</td><td>91.2</td><td>84.1</td><td>99.9</td><td>94.8</td><td>73.1</td><td>89.3</td><td>60.2</td></tr>
-              <tr><td>ACE teacher<small>cloud VLM per image</small></td><td>95.1</td><td>91.8</td><td>85.9</td><td>99.9</td><td>95.9</td><td>84.3</td><td>92.1</td><td>63.8</td></tr>
-              <tr class="sep"><td>GRADE student (I&ndash;VI)<small>cloud-free student</small></td><td>94.0</td><td>92.8</td><td>85.5</td><td>99.9</td><td>96.2</td><td>80.7</td><td>91.5</td><td>66.1</td></tr>
-              <tr class="ours"><td>GRADE (final)<small>cloud-free student</small></td><td>94.0</td><td>92.9</td><td>85.9</td><td>99.9</td><td>96.2</td><td>80.7</td><td>91.6</td><td>66.7</td></tr>
-              <tr class="ours"><td>GRADE-lite<small>cloud-free student</small></td><td>93.9</td><td>92.7</td><td>85.6</td><td>99.9</td><td>96.2</td><td>79.9</td><td>91.4</td><td>66.9</td></tr>
+              <tr class="sep"><td>Blind VLM<small>cloud VLM on every image</small></td><td>88.8</td><td>87.3</td><td>83.3</td><td>93.9</td><td>96.6</td><td>75.5</td><td>87.6</td><td>56.3</td></tr>
+              <tr><td>Comparative VLM teacher<small>cloud VLM per image</small></td><td>92.2</td><td>91.1</td><td>84.1</td><td>99.9</td><td>94.8</td><td>74.9</td><td>89.5</td><td>58.8</td></tr>
+              <tr><td>ACE teacher<small>cloud VLM per image</small></td><td>94.5</td><td>91.8</td><td>86.3</td><td>99.9</td><td>95.9</td><td>83.5</td><td>92.0</td><td>63.3</td></tr>
+              <tr class="sep"><td>GRADE student (I&ndash;VI)<small>cloud-free student</small></td><td>93.2</td><td>92.3</td><td>85.6</td><td>99.9</td><td>96.2</td><td>78.9</td><td>91.0</td><td>65.6</td></tr>
+              <tr class="ours"><td>GRADE (final)<small>cloud-free student</small></td><td>93.4</td><td>92.4</td><td>85.9</td><td>99.9</td><td>96.2</td><td>78.9</td><td>91.1</td><td>65.8</td></tr>
+              <tr class="ours"><td>GRADE-lite<small>cloud-free student</small></td><td>93.3</td><td>92.2</td><td>85.6</td><td>99.9</td><td>96.2</td><td>79.0</td><td>91.1</td><td>66.6</td></tr>
             </tbody>
           </table>
         </div>
@@ -291,16 +291,16 @@
 
     <div role="tabpanel" id="p-d" aria-labelledby="t-d" hidden>
       <div class="tiles">
-        <div class="tile"><b>90.8</b><span>image AUROC</span></div>
-        <div class="tile"><b>87.4</b><span>AU-PRO at 0.3</span></div>
-        <div class="tile"><b>70.4</b><span>AU-PRO at 0.05</span></div>
+        <div class="tile"><b>90.4</b><span>image AUROC</span></div>
+        <div class="tile"><b>86.9</b><span>AU-PRO at 0.3</span></div>
+        <div class="tile"><b>69.7</b><span>AU-PRO at 0.05</span></div>
       </div>
       <div class="card chart-card">
         <div class="c-head">
           <p class="c-t">Label-free operating points vs. an oracle threshold <span class="muted">&middot; F1</span></p>
           <div class="legend" id="lg-ops"></div>
         </div>
-        <div class="chart" id="ch-ops" role="img" aria-label="Bar chart: SegF1 34.4 label-free vs 52.1 oracle; ClassF1 76.4 label-free vs 91.1 oracle"></div>
+        <div class="chart" id="ch-ops" role="img" aria-label="Bar chart: SegF1 34.7 label-free vs 52.1 oracle; ClassF1 76.6 label-free vs 91.1 oracle"></div>
       </div>
       <details class="tbl">
         <summary><span>Show the table</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -308,13 +308,13 @@
           <table>
             <thead><tr><th>27 categories, final protocol</th><th>Image<br>AUROC</th><th>AU-PRO<br>@0.3</th><th>AU-PRO<br>@0.05</th><th>SegF1</th><th>ClassF1</th></tr></thead>
             <tbody>
-              <tr class="ours"><td>GRADE (final)</td><td>90.8</td><td>87.4</td><td>70.4</td><td>34.4</td><td>76.4</td></tr>
-              <tr><td>GRADE-lite</td><td>91.0</td><td>84.1</td><td>64.8</td><td>33.3</td><td>77.7</td></tr>
+              <tr class="ours"><td>GRADE (final)</td><td>90.4</td><td>86.9</td><td>69.7</td><td>34.7</td><td>76.6</td></tr>
+              <tr><td>GRADE-lite</td><td>90.3</td><td>83.2</td><td>63.5</td><td>33.9</td><td>76.4</td></tr>
             </tbody>
           </table>
         </div>
       </details>
-      <p class="fine">The suite on which the design was selected (MVTec AD, VisA, MPDD, BTAD, MVTec AD 2). Pixel metrics at 518&nbsp;px. Under the leakage-safe scene-group protocol MVTec AD 2 drops from 86.0 to 68.2 &mdash; a protocol correction (same-scene siblings no longer leak between folds), not a model change.</p>
+      <p class="fine">The suite on which the design was selected (MVTec AD, VisA, MPDD, BTAD, MVTec AD 2). Pixel metrics at 518&nbsp;px. Under the scene-group protocol MVTec AD 2 drops from 86.0 to 65.9 &mdash; a protocol correction (same-scene siblings no longer leak between folds), not a model change. All numbers are after the correction of a label-correlated tie-break found by an external audit (before: development 90.8, untouched 91.6).</p>
     </div>
   </div>
 </section>
@@ -337,7 +337,7 @@
       </div>
       <div class="chart ace-ch" id="ch-ace" role="img" aria-label="Expected agreement as a function of the true AUROC for the chosen purities"></div>
     </div>
-    <p class="fine">Under conditional independence (after Menon et al., 2015). Real experts err together on hard images, so measured agreement is optimistic; it still tracks the true AUROC across categories (Pearson 0.77, Spearman 0.46).</p>
+    <p class="fine">Under conditional independence (after Menon et al., 2015). Real experts err together on hard images, so measured agreement is optimistic; it still tracks the true AUROC across categories (Pearson 0.75, Spearman 0.58).</p>
   </div>
 </section>
 
