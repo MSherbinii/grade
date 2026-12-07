@@ -812,7 +812,7 @@
 "area_pct": 1.454584755743057,
 "w": 640,
 "h": 640,
-"note": "Hard case: the VLM is weakest on this set (blind 69.8).",
+"note": "Hard case: the VLM is weakest on this set (blind VLM 75.5 image AUROC on every image).",
 "rule": "median"
 },
 {

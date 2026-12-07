@@ -22,6 +22,7 @@
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="GRADE, back to top"><span class="brand-dot" aria-hidden="true"></span>GRADE</a>
     <nav aria-label="Sections">
+      <a href="#background">Background</a>
       <a href="#how">How it works</a>
       <a href="#explore">Explore</a>
       <a href="#results">Results</a>
@@ -29,11 +30,24 @@
       <a href="#limits">Limits</a>
       <a href="#cite">Cite</a>
     </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open the section menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark mode">
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v2.6M12 19.6v2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M1.8 12h2.6M19.6 12h2.6M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg>
     </button>
   </div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+  <nav class="menu" id="menu" aria-label="Sections" hidden>
+    <a href="#background"><b>01</b>Background</a>
+    <a href="#how"><b>02</b>How it works</a>
+    <a href="#explore"><b>03</b>Explore</a>
+    <a href="#results"><b>04</b>Results</a>
+    <a href="#trust"><b>05</b>Trust</a>
+    <a href="#limits"><b>06</b>Limits</a>
+    <a href="#cite"><b>07</b>Run &amp; cite</a>
+  </nav>
 </header>
 
 <main id="main">
@@ -43,7 +57,7 @@
   <div class="wrap">
     <p class="pill">Master's Thesis &middot; FAU Erlangen-N&uuml;rnberg &middot; FAPS</p>
     <h1 class="wordmark">GRADE</h1>
-    <p class="title">Generalizable Reliability-Aware Distillation from Expert VLMs for Zero-Annotation Industrial Defect Detection</p>
+    <p class="title">Generalizable Reliability-Aware Distillation from Expert VLMs for Zero&#8209;Annotation Industrial Defect Detection</p>
     <p class="authors">
       <a href="https://www.linkedin.com/in/msherbinii/">Mohamed ElSherbini</a>
       <a href="https://www.faps.tf.fau.de/faudir/tim-raffin/">Tim Raffin</a>
@@ -66,15 +80,15 @@
   <div class="wrap wide">
     <figure class="motion" id="motion" role="img" aria-label="Animation: an unlabelled stream of parts glides along a conveyor; parts certified as normal float up to a reference shelf; each part is compared by the VLM next to two certified references; the evidence streams into a small student, which then inspects new parts alone and overlays an anomaly map.">
       <div class="mo-stage" id="mo-stage"></div>
-      <noscript><img src="static/fig/teaser.webp" alt="GRADE in one picture (thesis teaser figure)" width="1200" height="539"></noscript>
+      <noscript><img src="static/fig/teaser.webp" alt="GRADE in one picture (thesis teaser figure)" width="1200" height="566"></noscript>
     </figure>
   </div>
 
   <div class="wrap">
     <p class="tldr">An unlabelled production stream and a product name are enough. A VLM inspects each image <em>next to normal references certified from the stream itself</em>, and a small student learns its evidence&nbsp;&mdash; then runs alone.</p>
     <div class="stats">
-      <div class="stat"><b>91.1</b><span>mean image AUROC on six untouched datasets</span></div>
-      <div class="stat"><b>+2.6</b><span>over MuSc on identical images <small>paired 95&nbsp;% CI [+1.4, +3.7]</small></span></div>
+      <div class="stat"><b data-count="91.1">91.1</b><span>mean image AUROC on six untouched datasets</span></div>
+      <div class="stat"><b data-count="2.6" data-sign="+">+2.6</b><span>over MuSc on identical images <small>paired 95&nbsp;% CI [+1.4, +3.7]</small></span></div>
       <div class="stat"><b>0</b><span>labels, masks or normal training images</span></div>
     </div>
     <details class="abstract">
@@ -88,11 +102,41 @@
   </div>
 </section>
 
-<!-- ================================================================== HOW IT WORKS -->
-<section class="sec" id="how">
+<!-- ================================================================== BACKGROUND -->
+<section class="sec" id="background">
   <div class="wrap wide">
     <header class="sec-h">
-      <p class="eyebrow">How it works</p>
+      <p class="eyebrow"><span class="en">01</span>Background</p>
+      <h2>What a detector is given, and what goes wrong</h2>
+      <p class="lead">Inspection methods differ in what they need from the target product. GRADE sits at the far end: an unlabelled stream and a product name.</p>
+    </header>
+    <div class="figtabs bgtabs" role="tablist" aria-label="Background figure">
+      <button type="button" role="tab" aria-selected="true" data-bg="0">Settings</button>
+      <button type="button" role="tab" aria-selected="false" data-bg="1">Memory detectors</button>
+      <button type="button" role="tab" aria-selected="false" data-bg="2">Asking a VLM</button>
+      <button type="button" role="tab" aria-selected="false" data-bg="3">Noisy labels</button>
+    </div>
+    <div class="plate big">
+      <div class="fig-scroll"><button class="zoomable" type="button" data-zoom aria-label="Zoom the background figure">
+        <img class="fig-img" id="bg-img" src="static/fig/found_settings.webp" srcset="static/fig/found_settings.webp 1200w, static/fig/found_settings@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="418" alt="Information settings of image anomaly detection, from full-shot to zero-annotation (thesis figure)." loading="lazy" decoding="async" data-f="found_settings">
+      </button></div>
+      <p class="fig-cap" id="bg-cap"></p>
+      <p class="swipe-hint" aria-hidden="true">Tap to zoom &middot; swipe to pan</p>
+    </div>
+    <template id="bgdata">
+      <div data-f="found_settings" data-h="418" data-a="Information settings of image anomaly detection, from full-shot to zero-annotation">Full-shot and few-shot methods need curated normal images; inductive zero-shot methods need annotated or synthetic data from other products; transductive zero-shot methods score the unlabelled stream jointly. GRADE adds a VLM offline and deploys a student that scores one image at a time.</div>
+      <div data-f="found_memory" data-h="363" data-a="Memory bank of normal patches and mutual scoring on the stream">A memory of normal patches flags what has no close neighbour. Without curated normals, mutual scoring compares each image with the rest of the stream &mdash; and a defect that recurs across images looks normal.</div>
+      <div data-f="found_vlm" data-h="318" data-a="Blind query, comparison with references and a defective reference">Asked blind, a VLM does not know the intended appearance of the product. Next to normal references it can compare &mdash; but only if the references themselves are normal.</div>
+      <div data-f="found_noisy" data-h="322" data-a="Pseudo-labelling, label noise and agreement of two views">Pseudo-labels from a teacher are noisy. Agreement between two views with different failure modes can show, without labels, how far a signal can be trusted.</div>
+    </template>
+  </div>
+</section>
+
+<!-- ================================================================== HOW IT WORKS -->
+<section class="sec alt" id="how">
+  <div class="wrap wide">
+    <header class="sec-h">
+      <p class="eyebrow"><span class="en">02</span>How it works</p>
       <h2>One architecture, seven stages</h2>
       <p class="lead">The VLM works only inside the offline teacher (Stages I&ndash;V); the deployed student (VI&ndash;VII) runs alone. Click any figure to zoom.</p>
     </header>
@@ -103,13 +147,13 @@
     </div>
     <div class="plate big" id="ov-plate">
       <div class="fig-scroll"><button class="zoomable" type="button" data-zoom aria-label="Zoom the overview figure">
-        <img class="fig-img" src="static/fig/overview.webp" srcset="static/fig/overview.webp 1200w, static/fig/overview@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="779" alt="GRADE architecture (thesis Fig. 4.1): the offline teacher with Stages I to V on the unlabelled stream and the deployed student with Stages VI and VII." loading="lazy" decoding="async" id="ov-img">
+        <img class="fig-img" src="static/fig/overview.webp" srcset="static/fig/overview.webp 1200w, static/fig/overview@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="698" alt="GRADE architecture (thesis figure): the offline teacher with Stages I to V on the unlabelled stream and the deployed student with Stages VI and VII." loading="lazy" decoding="async" id="ov-img">
       </button></div>
-      <p class="fig-cap" id="ov-cap">Thesis Fig.&nbsp;4.1 &middot; offline teacher (I&ndash;V, uses the VLM) and deployed student (VI&ndash;VII, no VLM).</p>
+      <p class="fig-cap" id="ov-cap">Thesis figure &middot; offline teacher (I&ndash;V, uses the VLM) and deployed student (VI&ndash;VII, no VLM).</p>
       <p class="swipe-hint" aria-hidden="true">Tap to zoom &middot; swipe to pan</p>
     </div>
 
-    <div class="stagebar" role="tablist" aria-label="Stages">
+    <div class="stagebar" role="tablist" aria-label="Stages" id="stagebar">
       <div class="sb-group"><span class="sb-l">Offline teacher</span><div class="sb-btns">
         <button type="button" role="tab" data-st="0" aria-selected="false"><b>I</b>Recurrence</button>
         <button type="button" role="tab" data-st="1" aria-selected="false"><b>II</b>Certification</button>
@@ -126,7 +170,7 @@
     <div class="stagepanel" id="stagepanel">
       <div class="plate">
         <div class="fig-scroll"><button class="zoomable" type="button" data-zoom aria-label="Zoom the stage figure">
-          <img class="fig-img" src="static/fig/stage_comparative.webp" srcset="static/fig/stage_comparative.webp 1200w, static/fig/stage_comparative@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="535" alt="Stage III: self-certified comparative inspection (thesis figure)." loading="lazy" decoding="async" id="st-img">
+          <img class="fig-img" src="static/fig/stage_comparative.webp" srcset="static/fig/stage_comparative.webp 1200w, static/fig/stage_comparative@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="400" alt="Stage III: self-certified comparative inspection (thesis figure)." loading="lazy" decoding="async" id="st-img">
         </button></div>
         <p class="swipe-hint" aria-hidden="true">Tap to zoom &middot; swipe to pan</p>
       </div>
@@ -136,20 +180,20 @@
       </div>
     </div>
     <template id="stages">
-      <div data-f="stage_recurrence" data-h="407" data-t="Stage I &middot; Recurrence" data-n="80.5" data-l="image AUROC on the development suite, without any VLM">Patches that do not recur in the rest of the stream are suspicious. Lower-tail distances to all other images give a map, candidate regions and a first label-free ranking.</div>
-      <div data-f="stage_certification" data-h="554" data-t="Stage II &middot; Certification" data-n="2 experts" data-l="with different failure modes must agree before an image becomes a reference">A blind VLM gate and region checks across views, together with the recurrence evidence, certify normal references from the contaminated stream. &ldquo;Certified&rdquo; is operational, not a statistical purity guarantee.</div>
-      <div data-f="stage_comparative" data-h="535" data-t="Stage III &middot; Self-certified comparative inspection" data-n="76.5 &rarr; 88.2" data-l="logical-anomaly AUROC on MVTec LOCO AD, blind VLM on every image vs. comparative">The key step: the VLM judges each image next to two certified normals from other folds, which gives it the product-specific reference it lacks on its own.</div>
-      <div data-f="stage_memory_ace" data-h="401" data-t="Stage IV &middot; Reference memory" data-n="+1.4" data-l="image AUROC gained by letting the VLM choose the memory (vs. recurrence alone), six untouched sets">A dense nearest-neighbour map against the images the comparative VLM finds most normal: a visual expert that localises, and the source of the dense supervision.</div>
-      <div data-f="stage_memory_ace" data-h="401" data-t="Stage V &middot; Agreement-calibrated evidence (ACE)" data-n="r = 0.75" data-l="Pearson correlation of the label-free agreement with the true AUROC">Gauges without labels how far the visual expert can be trusted. It is optimistic and a teacher-level audit: the deployed student does not use it.</div>
-      <div data-f="student" data-h="498" data-t="Stage VI &middot; The student" data-n="91.0" data-l="mean image AUROC of the Stages I&ndash;VI student, six untouched sets">A frozen DINOv2 with small ridge, patch and dense heads, trained out of fold on the comparative verdicts and the dense memory maps. Pseudo-boxes were weak supervision; dense maps transfer.</div>
-      <div data-f="stage_vii" data-h="482" data-t="Stage VII &middot; Final system" data-n="46&ndash;60 ms" data-l="per image up to 900&times;900 px on one GPU, no VLM call">Group-aware folds keep near-duplicates together, a two-scale branch handles images above 1200&nbsp;px, and label-free operating points give thresholds without validation data.</div>
+      <div data-f="stage_recurrence" data-h="423" data-t="Stage I &middot; Recurrence" data-n="80.5" data-l="image AUROC on the development suite, without any VLM">Patches that do not recur in the rest of the stream are suspicious. Lower-tail distances to all other images give a map, candidate regions and a first label-free ranking.</div>
+      <div data-f="stage_certification" data-h="476" data-t="Stage II &middot; Certification" data-n="2 experts" data-l="with different failure modes must agree before an image becomes a reference">A blind VLM gate and region checks across views, together with the recurrence evidence, certify normal references from the contaminated stream. &ldquo;Certified&rdquo; is operational, not a statistical purity guarantee.</div>
+      <div data-f="stage_comparative" data-h="400" data-t="Stage III &middot; Self-certified comparative inspection" data-n="76.5 &rarr; 88.2" data-l="logical-anomaly AUROC on MVTec LOCO AD, blind VLM on every image vs. comparative">The key step: the VLM judges each image next to two certified normals from other folds, which gives it the product-specific reference it lacks on its own.</div>
+      <div data-f="stage_memory" data-h="308" data-t="Stage IV &middot; Reference memory" data-n="+1.4" data-l="image AUROC gained by letting the VLM choose the memory (vs. recurrence alone), six untouched sets">A dense nearest-neighbour map against the images the comparative VLM finds most normal: a visual expert that localises, and the source of the dense supervision.</div>
+      <div data-f="stage_ace" data-h="360" data-t="Stage V &middot; Agreement-calibrated evidence (ACE)" data-n="r = 0.75" data-l="Pearson correlation of the label-free agreement with the true AUROC">Gauges without labels how far the visual expert can be trusted. It is optimistic and a teacher-level audit: the deployed student does not use it.</div>
+      <div data-f="student" data-h="450" data-t="Stage VI &middot; The student" data-n="91.0" data-l="mean image AUROC of the Stages I&ndash;VI student, six untouched sets">A frozen DINOv2 with small ridge, patch and dense heads, trained out of fold on the comparative verdicts and the dense memory maps. Pseudo-boxes were weak supervision; dense maps transfer.</div>
+      <div data-f="stage_vii" data-h="707" data-t="Stage VII &middot; Final system" data-n="46&ndash;60 ms" data-l="per image up to 900&times;900 px on one GPU, no VLM call">Group-aware folds keep near-duplicates together, a two-scale branch handles images above 1200&nbsp;px, and label-free operating points give thresholds without validation data.</div>
     </template>
 
     <details class="protocol">
       <summary><span>How the evaluation keeps labels and test images apart</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="plate">
         <div class="fig-scroll"><button class="zoomable" type="button" data-zoom aria-label="Zoom the protocol figure">
-          <img class="fig-img" src="static/fig/protocol.webp" srcset="static/fig/protocol.webp 1200w, static/fig/protocol@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="725" alt="Evaluation protocol (thesis figure): cross-fitting, label guard and pre-registered suites." loading="lazy" decoding="async">
+          <img class="fig-img" src="static/fig/protocol.webp" srcset="static/fig/protocol.webp 1200w, static/fig/protocol@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="496" alt="Evaluation protocol (thesis figure): cross-fitting, label guard and pre-registered suites." loading="lazy" decoding="async">
         </button></div>
         <p class="fig-cap">Cross-fitting, label guard and pre-registered suites: every quantity used for an image in fold <i>k</i> comes from the other folds, and labels are read only by the evaluation code.</p>
       </div>
@@ -158,10 +202,10 @@
 </section>
 
 <!-- ================================================================== EXPLORER -->
-<section class="sec alt" id="explore">
+<section class="sec" id="explore">
   <div class="wrap wide">
     <header class="sec-h">
-      <p class="eyebrow">See it work</p>
+      <p class="eyebrow"><span class="en">03</span>See it work</p>
       <h2>Guess first, then reveal</h2>
       <p class="lead">Real test images and the outputs of the deployed GRADE student, including the cases it gets wrong.</p>
     </header>
@@ -218,6 +262,7 @@
           <p><span class="grad"></span><span class="kl">anomaly map: low &rarr; high</span></p>
           <p><span class="ring"></span><span class="kl">ground-truth outline</span></p>
           <p class="kt">After the reveal, drag the handle on the image to compare it with the map.</p>
+          <p class="kt kbd-hint">Keys: <kbd>D</kbd> defective &middot; <kbd>N</kbd> normal &middot; <kbd>Space</kbd> reveal &middot; <kbd>&rarr;</kbd> next</p>
         </div>
       </aside>
     </div>
@@ -230,16 +275,16 @@
     </div>
     <details class="about">
       <summary><span class="i" aria-hidden="true">i</span>How these examples were chosen</summary>
-      <p>By a fixed rule, not by hand: per category the defective image with the median GRADE score, plus one logical anomaly, one tiny MVTec AD 2 defect and two normal parts. The decision is the label-free operating point; the colour scale runs from the 80th to the 99.9th percentile of the stream. Images from public benchmarks under their licences.</p>
+      <p>By a fixed rule, not by hand: per category the defective image with the median GRADE score, plus one logical anomaly, one tiny MVTec AD 2 defect and two normal parts. The decision is the label-free operating point; the colour scale runs from the 80th to the 99.9th percentile of the stream. The maps and scores shown here were exported before the tie-break correction and illustrate the method; the reported numbers are those in the Results section. Images from public benchmarks under their licences.</p>
     </details>
   </div>
 </section>
 
 <!-- ================================================================== RESULTS -->
-<section class="sec" id="results">
+<section class="sec alt" id="results">
   <div class="wrap wide">
     <header class="sec-h">
-      <p class="eyebrow">Results</p>
+      <p class="eyebrow"><span class="en">04</span>Results</p>
       <h2>Six untouched datasets, identical images</h2>
       <p class="lead">Image AUROC. Every baseline was run by the author on exactly the same images, all without target labels.</p>
     </header>
@@ -267,6 +312,14 @@
         <p class="c-note">Six-set mean: +2.6 [+1.4, +3.7] over MuSc, +3.3 [+2.4, +4.3] over AnomalyVFM, +11.7 [+10.5, +13.1] over AnomalyCLIP. AnomalyVFM is ahead on KolektorSDD2 and Eyecandies, where the VLM is weakest.</p>
       </div>
 
+      <div class="card chart-card">
+        <div class="c-head">
+          <p class="c-t">Where the gain comes from <span class="muted">&middot; six-set mean image AUROC, paired 95&nbsp;% CI per step</span></p>
+        </div>
+        <div class="chart" id="ch-steps" role="img" aria-label="Decomposition of the untouched-suite result: recurrence-selected memory 90.5, VLM-selected memory 91.9 (selection +1.4), dense student 92.4 (distillation +0.6), fused student 91.0 (fusion minus 1.4), GRADE final 91.1"></div>
+        <p class="c-note">Letting the VLM choose the reference memory is where its value enters (+1.4); distilling that memory into the dense student adds +0.6. The fixed fusion with the semantic terms then costs 1.4, entirely on Eyecandies, so the fused student is not significantly above the nearly VLM-free memory (+0.6 [&minus;0.4, +1.5]).</p>
+      </div>
+
       <details class="tbl">
         <summary><span>Show the full table</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="table-wrap">
@@ -285,7 +338,7 @@
             </tbody>
           </table>
         </div>
-        <p class="fine">The six sets were not used for any design decision (Stages I&ndash;VI student: untouched; GRADE (final) and GRADE-lite: design-untouched, scored a second time). 95&nbsp;% CI of the mean of GRADE (final): [90.7, 92.5].</p>
+        <p class="fine">The six sets were not used for any design decision (Stages I&ndash;VI student: untouched; GRADE (final) and GRADE-lite: design-untouched, scored a second time). 95&nbsp;% CI of the mean of GRADE (final): [90.2, 92.0].</p>
       </details>
     </div>
 
@@ -294,6 +347,13 @@
         <div class="tile"><b>90.4</b><span>image AUROC</span></div>
         <div class="tile"><b>86.9</b><span>AU-PRO at 0.3</span></div>
         <div class="tile"><b>69.7</b><span>AU-PRO at 0.05</span></div>
+      </div>
+      <div class="card chart-card">
+        <div class="c-head">
+          <p class="c-t">Image AUROC per development dataset <span class="muted">&middot; GRADE (final), final protocol</span></p>
+        </div>
+        <div class="chart" id="ch-dev" role="img" aria-label="Bar chart of image AUROC per development dataset: MVTec AD 99.4, VisA 96.4, MVTec AD 2 65.9, MPDD 93.2, BTAD 97.1; mean 90.4"></div>
+        <p class="c-note">MVTec AD 2 is the hard case: same-scene siblings are kept in one fold (scene-group protocol) and many defects are only a few pixels wide.</p>
       </div>
       <div class="card chart-card">
         <div class="c-head">
@@ -320,10 +380,10 @@
 </section>
 
 <!-- ================================================================== TRUST -->
-<section class="sec alt" id="trust">
+<section class="sec" id="trust">
   <div class="wrap wide">
     <header class="sec-h">
-      <p class="eyebrow">Trust without labels</p>
+      <p class="eyebrow"><span class="en">05</span>Trust without labels</p>
       <h2>How far can the visual expert be trusted?</h2>
       <p class="lead">ACE measures its agreement with the confident VLM verdicts on held-out folds. If the two experts erred independently, the agreement would be the true AUROC, shrunk by how pure the VLM's pseudo-labels are.</p>
     </header>
@@ -342,26 +402,26 @@
 </section>
 
 <!-- ================================================================== LIMITS -->
-<section class="sec" id="limits">
+<section class="sec alt" id="limits">
   <div class="wrap wide">
     <header class="sec-h">
-      <p class="eyebrow">Limitations</p>
+      <p class="eyebrow"><span class="en">06</span>Limitations</p>
       <h2>Where it falls short</h2>
     </header>
     <div class="lims">
       <div class="lim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5M11 9v4M9 11h4"/></svg><h3>Tiny defects</h3><p>Features at patch size 14 do not resolve defects of a few pixels: on MVTec AD 2, defects below 0.05&nbsp;% of the image reach 55.3 image AUROC.</p></div>
       <div class="lim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 14l3-4 3 2 4-6 2 3"/></svg><h3>Thresholds need confirmation</h3><p>Label-free operating points are useful defaults but stay well below an oracle threshold (development results); an operator should confirm them.</p></div>
-      <div class="lim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg><h3>Semantics depend on the VLM</h3><p>Where it is weak, the fixed fusion hurts: Eyecandies 80.7 against 89.8 for the dense branch alone. The teacher also needs a mostly normal stream.</p></div>
+      <div class="lim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg><h3>Semantics depend on the VLM</h3><p>Where it is weak, the fixed fusion hurts: Eyecandies 78.9 against 88.9 for the dense branch alone. The teacher also needs a mostly normal stream.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ================================================================== GET STARTED + CITE -->
-<section class="sec alt" id="cite">
+<section class="sec" id="cite">
   <div class="wrap wide">
     <div class="two">
       <div>
-        <p class="eyebrow">Run it</p>
+        <p class="eyebrow"><span class="en">07</span>Run it</p>
         <h2>Try it, or ask for the code</h2>
         <div class="run">
           <div class="run-row">
@@ -397,9 +457,24 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap wide foot-in">
-    <p>Carried out at the Institute for Factory Automation and Production Systems (FAPS), Friedrich-Alexander-Universit&auml;t Erlangen-N&uuml;rnberg. Thanks to Dr.-Ing. Tim Raffin and Prof. Dr.-Ing. J&ouml;rg Franke for their supervision, and to the authors of the public benchmarks and open models this work builds on.</p>
-    <p>Datasets and model weights keep their own licences. This page loads no external resources; the live demo opens in Google Colab and the demo models are on <a href="https://huggingface.co/MSherbinii/grade-demo-mvtec">Hugging Face</a>.</p>
+  <div class="wrap wide">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>GRADE</a>
+        <p>Zero-annotation industrial defect detection by reliability-aware distillation from expert VLMs.</p>
+      </div>
+      <nav class="foot-links" aria-label="Links">
+        <a href="https://colab.research.google.com/github/MSherbinii/grade/blob/main/notebooks/grade_live_demo.ipynb">Live demo</a>
+        <a href="https://huggingface.co/MSherbinii/grade-demo-mvtec">Demo models</a>
+        <a href="#results">Results</a>
+        <a href="#cite">BibTeX</a>
+      </nav>
+      <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></a>
+    </div>
+    <div class="foot-in">
+      <p>Carried out at the Institute for Factory Automation and Production Systems (FAPS), Friedrich-Alexander-Universit&auml;t Erlangen-N&uuml;rnberg. Thanks to Dr.-Ing. Tim Raffin and Prof. Dr.-Ing. J&ouml;rg Franke for their supervision, and to the authors of the public benchmarks and open models this work builds on.</p>
+      <p>Datasets and model weights keep their own licences. This page loads no external resources; the live demo opens in Google Colab and the demo models are on <a href="https://huggingface.co/MSherbinii/grade-demo-mvtec">Hugging Face</a>. Updated December 2026.</p>
+    </div>
   </div>
 </footer>
 <div class="tip" id="tip" role="tooltip" hidden></div>
