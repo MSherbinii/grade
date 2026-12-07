@@ -87,7 +87,7 @@
   <div class="wrap">
     <p class="tldr">An unlabelled production stream and a product name are enough. A VLM inspects each image <em>next to normal references certified from the stream itself</em>, and a small student learns its evidence&nbsp;&mdash; then runs alone.</p>
     <div class="stats">
-      <div class="stat"><b data-count="91.1">91.1</b><span>mean image AUROC on six untouched datasets</span></div>
+      <div class="stat"><b data-count="91.1">91.1</b><span>mean image AUROC on six datasets held out from every design decision</span></div>
       <div class="stat"><b data-count="2.6" data-sign="+">+2.6</b><span>over MuSc on identical images <small>paired 95&nbsp;% CI [+1.4, +3.7]</small></span></div>
       <div class="stat"><b>0</b><span>labels, masks or normal training images</span></div>
     </div>
@@ -316,8 +316,8 @@
         <div class="c-head">
           <p class="c-t">Where the gain comes from <span class="muted">&middot; six-set mean image AUROC, paired 95&nbsp;% CI per step</span></p>
         </div>
-        <div class="chart" id="ch-steps" role="img" aria-label="Decomposition of the untouched-suite result: recurrence-selected memory 90.5, VLM-selected memory 91.9 (selection +1.4), dense student 92.4 (distillation +0.6), fused student 91.0 (fusion minus 1.4), GRADE final 91.1"></div>
-        <p class="c-note">Letting the VLM choose the reference memory is where its value enters (+1.4); distilling that memory into the dense student adds +0.6. The fixed fusion with the semantic terms then costs 1.4, entirely on Eyecandies, so the fused student is not significantly above the nearly VLM-free memory (+0.6 [&minus;0.4, +1.5]).</p>
+        <div class="chart" id="ch-steps" role="img" aria-label="Decomposition of the untouched-suite result: recurrence-selected memory 90.5, VLM-selected memory 91.9 (selection +1.4), dense student 92.4 (distillation +0.5), fused student 91.0 (fusion minus 1.4), GRADE final 91.1"></div>
+        <p class="c-note">Letting the VLM choose the reference memory is where its value enters (+1.4); distilling that memory into the dense student adds +0.5. The fixed fusion with the semantic terms then costs 1.4, entirely on Eyecandies, so the fused student is not significantly above the nearly VLM-free memory (+0.5 [&minus;0.4, +1.5]).</p>
       </div>
 
       <details class="tbl">

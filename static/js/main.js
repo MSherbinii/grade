@@ -493,7 +493,7 @@
   var STEPS = [
     { n: "Recurrence-selected memory", s: "Recurrence memory", d: "no VLM in the selection", v: 90.5 },
     { n: "VLM-selected memory (Stage IV)", s: "VLM-selected memory", d: "selection", v: 91.9, c: [1.4, .8, 2.0] },
-    { n: "Dense student (Stage VI)", s: "Dense student", d: "distillation", v: 92.4, c: [.6, 0, 1.1] },
+    { n: "Dense student (Stage VI)", s: "Dense student", d: "distillation", v: 92.4, c: [.5, 0, 1.1] },
     { n: "Fused student (Stages I–VI)", s: "Fused student", d: "fusion", v: 91.0, c: [-1.4, -2.1, -.7] },
     { n: "GRADE (final)", s: "GRADE (final)", d: "Stage VII", v: 91.1, c: [.1, 0, .1], big: true }
   ];
