@@ -28,6 +28,7 @@
       <a href="#results">Results</a>
       <a href="#trust">Trust</a>
       <a href="#limits">Limits</a>
+      <a href="#evidence">Evidence</a>
       <a href="#cite">Cite</a>
     </nav>
     <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open the section menu" aria-expanded="false" aria-controls="menu">
@@ -46,7 +47,8 @@
     <a href="#results"><b>04</b>Results</a>
     <a href="#trust"><b>05</b>Trust</a>
     <a href="#limits"><b>06</b>Limits</a>
-    <a href="#cite"><b>07</b>Run &amp; cite</a>
+    <a href="#evidence"><b>07</b>Evidence</a>
+    <a href="#cite"><b>08</b>Run &amp; cite</a>
   </nav>
 </header>
 
@@ -87,16 +89,16 @@
   <div class="wrap">
     <p class="tldr">An unlabelled production stream and a product name are enough. A VLM inspects each image <em>next to normal references certified from the stream itself</em>, and a small student learns its evidence&nbsp;&mdash; then runs alone.</p>
     <div class="stats">
-      <div class="stat"><b data-count="91.1">91.1</b><span>mean image AUROC on six datasets held out from every design decision</span></div>
+      <div class="stat"><b data-count="91.1">91.1</b><span>mean image AUROC on six design-untouched datasets <small>post-audit rescoring</small></span></div>
       <div class="stat"><b data-count="2.6" data-sign="+">+2.6</b><span>over MuSc on identical images <small>paired 95&nbsp;% CI [+1.4, +3.7]</small></span></div>
       <div class="stat"><b>0</b><span>labels, masks or normal training images</span></div>
     </div>
     <details class="abstract">
       <summary><span>Read the abstract</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="abs-body">
-        <p>Automated visual inspection decides for every manufactured part whether it may leave the production line. Learned inspection systems need labelled defects or curated defect-free images, yet after a product changeover only unlabelled production images exist, an unknown and sometimes large share of them defective. Vision-language models know what defects look like, but they judge unreliably, do not know the intended appearance of a specific product and are too slow and costly for inline use; visual zero-shot detectors assume that frequent structures are normal and fail when defects recur or concern the composition of a part. To our knowledge, no published method estimates per product, from the contaminated stream, how far a dense visual detector can be trusted relative to a vision-language model.</p>
-        <p>This thesis presents GRADE, which uses a frozen vision-language model only offline, as a reliability-aware teacher on the unlabelled stream, and distils its evidence into a cloud-free real-time student. Normal references are certified in the stream when recurrence and the language model agree, and the language model judges each image next to references from other folds; on MVTec LOCO AD this comparison raises the area under the receiver operating characteristic curve (AUROC) for logical anomalies from 76.5 for the language model alone to 88.2. At teacher level, an agreement test on held-out folds gauges without labels how far a visual memory expert can be trusted; a proposition relates this agreement to the expert&rsquo;s true AUROC under conditional independence, and although positively dependent errors make it optimistic, it tracks the expert&rsquo;s accuracy across categories (Pearson 0.75, Spearman 0.58). Pseudo-boxes proved weak supervision (box average precision 21.2&nbsp;% against 66.8&nbsp;% with ground-truth boxes); the deployed student instead distils the comparative verdicts and the dense memory maps and returns an image score, an anomaly map and label-free operating points, with a forward path of 46&ndash;60 ms per image of up to 900 &times; 900 pixels on one GPU (exported predictor: median 80 ms).</p>
-        <p>All design decisions were made on these categories under time-stamped rules. On six generalisation sets untouched for it, the student of Stages I to VI reaches a mean image AUROC of 91.0, against 88.5 for MuSc and 87.8 for AnomalyVFM on identical images. The final system, frozen before it was scored on this design-untouched suite, reaches 91.1: it equals the student on image AUROC (paired +0.1) and adds label-free operating points, two-scale localisation on large images and group-aware cross-fitting on MVTec AD 2. Thus, cross-fitted certification can take the place of target annotation for image-level detection and localisation on the tested benchmarks, whereas label-free operating points need operator confirmation and feature resolution limits the detection of defects of a few pixels.</p>
+        <p>After a product changeover, a visual inspection system has to learn a new part without labelled defects or curated defect-free images, from unlabelled production images of which an unknown and sometimes large share is defective. Vision-language models judge whole images fairly well, but they miss small defects, localise them poorly, have no information about the intended appearance of a specific product unless they are shown a reference, and are too slow and costly for inline use; visual zero-shot detectors assume that frequent structures are normal. To the author&rsquo;s knowledge, no method estimates per product and without labels how reliable a dense visual expert is relative to a vision-language model.</p>
+        <p>This thesis presents GRADE, which uses a frozen vision-language model only offline as a reliability-aware teacher and distils its evidence into a cloud-free real-time student. The language model judges each image next to normal references that recurrence and the language model certified on other folds; on MVTec LOCO AD this comparison raises the area under the ROC curve (AUROC) for logical anomalies from 76.5 to 88.2. A label-free agreement test on held-out folds audits a memory expert; it tracks the expert&rsquo;s accuracy across categories (Pearson 0.75, Spearman 0.58) but is less attenuated than conditional independence predicts and thus overstates the expert&rsquo;s reliability under that model. Instead of weak pseudo-boxes, the student distils comparative verdicts and memory maps and returns an image score, an anomaly map and label-free operating points in 46&ndash;60&nbsp;ms per image up to 900&nbsp;&times;&nbsp;900&nbsp;px on one GPU.</p>
+        <p>All design decisions were made on a development suite of 27 categories, on which GRADE reaches an image AUROC of 90.4. On six generalisation sets that were design-untouched for it, the frozen final system reaches 91.1, +2.6 [+1.4, +3.7] above MuSc on identical images (post-audit rescoring with a corrected tie-break rule; architecture and hyperparameters unchanged). On the evaluated benchmarks, cross-fitted certification thus yields competitive image-level detection and useful spatial supervision without target annotations. It falls short on MVTec AD 2 (image AUROC 65.9), where feature resolution limits the detection of defects of a few pixels, and label-free operating points still need operator confirmation.</p>
       </div>
     </details>
   </div>
@@ -183,10 +185,10 @@
       <div data-f="stage_recurrence" data-h="423" data-t="Stage I &middot; Recurrence" data-n="80.5" data-l="image AUROC on the development suite, without any VLM">Patches that do not recur in the rest of the stream are suspicious. Lower-tail distances to all other images give a map, candidate regions and a first label-free ranking.</div>
       <div data-f="stage_certification" data-h="476" data-t="Stage II &middot; Certification" data-n="2 experts" data-l="with different failure modes must agree before an image becomes a reference">A blind VLM gate and region checks across views, together with the recurrence evidence, certify normal references from the contaminated stream. &ldquo;Certified&rdquo; is operational, not a statistical purity guarantee.</div>
       <div data-f="stage_comparative" data-h="400" data-t="Stage III &middot; Self-certified comparative inspection" data-n="76.5 &rarr; 88.2" data-l="logical-anomaly AUROC on MVTec LOCO AD, blind VLM on every image vs. comparative">The key step: the VLM judges each image next to two certified normals from other folds, which gives it the product-specific reference it lacks on its own.</div>
-      <div data-f="stage_memory" data-h="308" data-t="Stage IV &middot; Reference memory" data-n="+1.4" data-l="image AUROC gained by letting the VLM choose the memory (vs. recurrence alone), six untouched sets">A dense nearest-neighbour map against the images the comparative VLM finds most normal: a visual expert that localises, and the source of the dense supervision.</div>
+      <div data-f="stage_memory" data-h="308" data-t="Stage IV &middot; Reference memory" data-n="+1.4" data-l="image AUROC gained by letting the VLM choose the memory (vs. recurrence alone), six generalisation sets">A dense nearest-neighbour map against the images the comparative VLM finds most normal: a visual expert that localises, and the source of the dense supervision.</div>
       <div data-f="stage_ace" data-h="360" data-t="Stage V &middot; Agreement-calibrated evidence (ACE)" data-n="r = 0.75" data-l="Pearson correlation of the label-free agreement with the true AUROC">Gauges without labels how far the visual expert can be trusted. It is optimistic and a teacher-level audit: the deployed student does not use it.</div>
-      <div data-f="student" data-h="450" data-t="Stage VI &middot; The student" data-n="91.0" data-l="mean image AUROC of the Stages I&ndash;VI student, six untouched sets">A frozen DINOv2 with small ridge, patch and dense heads, trained out of fold on the comparative verdicts and the dense memory maps. Pseudo-boxes were weak supervision; dense maps transfer.</div>
-      <div data-f="stage_vii" data-h="707" data-t="Stage VII &middot; Final system" data-n="46&ndash;60 ms" data-l="per image up to 900&times;900 px on one GPU, no VLM call">Group-aware folds keep near-duplicates together, a two-scale branch handles images above 1200&nbsp;px, and label-free operating points give thresholds without validation data.</div>
+      <div data-f="student" data-h="450" data-t="Stage VI &middot; The student" data-n="91.0" data-l="mean image AUROC of the Stages I&ndash;VI student, six generalisation sets">A frozen DINOv2 with small ridge, patch and dense heads, trained out of fold on the comparative verdicts and the dense memory maps. Pseudo-boxes were weak supervision; dense maps transfer.</div>
+      <div data-f="stage_vii" data-h="707" data-t="Stage VII &middot; Final system" data-n="46&ndash;60 ms" data-l="student forward path per image up to 900&times;900 px on one GPU, no VLM call (exported predictor end to end: median 80 ms)">Group-aware folds keep near-duplicates together, a two-scale branch handles images above 1200&nbsp;px, and label-free operating points give thresholds without validation data.</div>
     </template>
 
     <details class="protocol">
@@ -213,9 +215,10 @@
     <div class="ex-filter" role="group" aria-label="Filter examples">
       <button type="button" class="chip on" data-f="all" aria-pressed="true">All 18</button>
       <button type="button" class="chip" data-f="development" aria-pressed="false">Development suite</button>
-      <button type="button" class="chip" data-f="untouched" aria-pressed="false">Untouched suite</button>
+      <button type="button" class="chip" data-f="untouched" aria-pressed="false">Generalisation suite</button>
       <span class="ex-score" id="ex-score" aria-live="polite"></span>
     </div>
+    <p class="ex-version"><span class="tag ghost">Version note</span><span>The maps and scores in this explorer were exported before the tie-break correction and illustrate the method; the reported numbers are those in <a href="#results">Results</a>.</span></p>
     <div class="thumbs" id="thumbs" role="listbox" aria-label="Examples"></div>
 
     <div class="ex" id="ex">
@@ -267,7 +270,7 @@
       </aside>
     </div>
     <div class="tryown">
-      <p><b>Want to try your own image?</b> The live demo runs free in Google Colab.</p>
+      <p><b>Want to try your own image?</b> The live demo runs free in Google Colab. It runs pretrained students for eight MVTec AD products (inference only, no VLM); commissioning a new product needs the offline teacher with VLM calls and is not part of the demo.</p>
       <div class="tryown-b">
         <a class="btn primary" href="https://colab.research.google.com/github/MSherbinii/grade/blob/main/notebooks/grade_live_demo.ipynb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Open in Colab</a>
         <a class="btn" href="https://huggingface.co/MSherbinii/grade-demo-mvtec">Model packages</a>
@@ -285,12 +288,12 @@
   <div class="wrap wide">
     <header class="sec-h">
       <p class="eyebrow"><span class="en">04</span>Results</p>
-      <h2>Six untouched datasets, identical images</h2>
+      <h2>Six generalisation datasets, identical images</h2>
       <p class="lead">Image AUROC. Every baseline was run by the author on exactly the same images, all without target labels.</p>
     </header>
 
     <div class="seg" role="tablist" aria-label="Result views">
-      <button role="tab" id="t-u" aria-controls="p-u" aria-selected="true">Untouched suite</button>
+      <button role="tab" id="t-u" aria-controls="p-u" aria-selected="true">Generalisation suite</button>
       <button role="tab" id="t-d" aria-controls="p-d" aria-selected="false" tabindex="-1">Development suite</button>
     </div>
 
@@ -316,7 +319,7 @@
         <div class="c-head">
           <p class="c-t">Where the gain comes from <span class="muted">&middot; six-set mean image AUROC, paired 95&nbsp;% CI per step</span></p>
         </div>
-        <div class="chart" id="ch-steps" role="img" aria-label="Decomposition of the untouched-suite result: recurrence-selected memory 90.5, VLM-selected memory 91.9 (selection +1.4), dense student 92.4 (distillation +0.5), fused student 91.0 (fusion minus 1.4), GRADE final 91.1"></div>
+        <div class="chart" id="ch-steps" role="img" aria-label="Decomposition of the generalisation-suite result: recurrence-selected memory 90.5, VLM-selected memory 91.9 (selection +1.4), dense student 92.4 (distillation +0.5), fused student 91.0 (fusion minus 1.4), GRADE final 91.1"></div>
         <p class="c-note">Letting the VLM choose the reference memory is where its value enters (+1.4); distilling that memory into the dense student adds +0.5. The fixed fusion with the semantic terms then costs 1.4, entirely on Eyecandies, so the fused student is not significantly above the nearly VLM-free memory (+0.5 [&minus;0.4, +1.5]).</p>
       </div>
 
@@ -338,7 +341,7 @@
             </tbody>
           </table>
         </div>
-        <p class="fine">The six sets were not used for any design decision (Stages I&ndash;VI student: untouched; GRADE (final) and GRADE-lite: design-untouched, scored a second time). 95&nbsp;% CI of the mean of GRADE (final): [90.2, 92.0].</p>
+        <p class="fine">The six sets were not used for any design decision. All values are a post-audit rescoring with a corrected tie-break rule; architecture and hyperparameters are unchanged (see <a href="#evidence">Evidence</a>). 95&nbsp;% CI of the mean of GRADE (final): [90.2, 92.0].</p>
       </details>
     </div>
 
@@ -374,7 +377,7 @@
           </table>
         </div>
       </details>
-      <p class="fine">The suite on which the design was selected (MVTec AD, VisA, MPDD, BTAD, MVTec AD 2). Pixel metrics at 518&nbsp;px. Under the scene-group protocol MVTec AD 2 drops from 86.0 to 65.9 &mdash; a protocol correction (same-scene siblings no longer leak between folds), not a model change. All numbers are after the correction of a label-correlated tie-break found by an external audit (before: development 90.8, untouched 91.6).</p>
+      <p class="fine">The suite on which the design was selected (MVTec AD, VisA, MPDD, BTAD, MVTec AD 2). Pixel metrics at 518&nbsp;px. Under the scene-group protocol MVTec AD 2 drops from 86.0 to 65.9 &mdash; a protocol correction (same-scene siblings no longer leak between folds), not a model change. All numbers are after the correction of a label-correlated tie-break found by an independent AI-assisted review (before: development 90.8, generalisation suite 91.6; see <a href="#evidence">Evidence</a>).</p>
     </div>
   </div>
 </section>
@@ -416,17 +419,49 @@
   </div>
 </section>
 
+<!-- ================================================================== EVIDENCE -->
+<section class="sec" id="evidence">
+  <div class="wrap wide">
+    <header class="sec-h">
+      <p class="eyebrow"><span class="en">07</span>Evidence</p>
+      <h2>What the numbers rest on</h2>
+      <p class="lead">The information GRADE uses, how the evaluation was corrected, and how far the released software reproduces it.</p>
+    </header>
+    <div class="evid">
+      <div class="ev">
+        <h3>Information setting</h3>
+        <p><b>Uses:</b> the unlabelled image stream of the target product, the product name, a frozen vision-language model offline (teacher only) and a frozen DINOv2 backbone.</p>
+        <p><b>Does not use:</b> target labels, masks, curated normal images or target-specific tuning. Labels and masks are read only by the evaluation code. The deployed student makes no VLM call.</p>
+      </div>
+      <div class="ev">
+        <h3>Evaluation correction</h3>
+        <p>An independent AI-assisted review of the stored outputs found that a tie-break in the reference selection followed the dataset folder order, which correlated with the labels on some datasets. Ties are now broken by a hash of an image identifier derived from the relative file path, and the affected results were rescored (post-audit rescoring; architecture and hyperparameters unchanged): development suite 90.8&nbsp;&rarr;&nbsp;90.4, generalisation suite 91.6&nbsp;&rarr;&nbsp;91.1.</p>
+        <p>On MVTec AD, Magnetic Tile, DAGM and KolektorSDD2 the earlier comparative references were kept, because a check of reference purity, which uses labels, found the old order neutral there. That decision is disclosed as label-informed.</p>
+      </div>
+      <div class="ev">
+        <h3>Reproduction (partial)</h3>
+        <p>A re-run of the released benchmark command (hash tie-break, released verdict files, no VLM call, one NVIDIA A10G) completed 37 of the benchmark&rsquo;s 87 categories. 32 of the 37 lay within 0.5 AUROC points of the thesis values, every completed dataset mean lay within 0.5, and the development mean was 90.5 against the published 90.4. Five small categories deviated by 0.6 to 1.7 points, where one changed rank moves the AUROC that much. DAGM and the two Real-IAD Variety sets did not finish within the time budget and are not reproduced yet.</p>
+      </div>
+      <div class="ev">
+        <h3>Limitations</h3>
+        <p>Defects of a few pixels on MVTec AD 2, label-free thresholds that need operator confirmation, and a fixed fusion that hurts where the VLM is weak (Eyecandies). Details in <a href="#limits">Limitations</a>.</p>
+      </div>
+    </div>
+    <p class="fine ev-ver">Results version: thesis source revision 1b03e2ac, 14 December 2026; pre-registered development and generalisation suites, label-free hash tie-break, displayed means rounded to one decimal.</p>
+  </div>
+</section>
+
 <!-- ================================================================== GET STARTED + CITE -->
-<section class="sec" id="cite">
+<section class="sec alt" id="cite">
   <div class="wrap wide">
     <div class="two">
       <div>
-        <p class="eyebrow"><span class="en">07</span>Run it</p>
+        <p class="eyebrow"><span class="en">08</span>Run it</p>
         <h2>Try it, or ask for the code</h2>
         <div class="run">
           <div class="run-row">
             <span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            <div><h3>Live demo in Colab</h3><p>Free &middot; press &ldquo;Run all&rdquo; &middot; eight MVTec AD products, your own image in, heatmap and decision out.</p></div>
+            <div><h3>Live demo in Colab</h3><p>Free &middot; press &ldquo;Run all&rdquo; &middot; pretrained students for eight MVTec AD products, your own image in, heatmap and decision out. Inference only: commissioning a new product (offline teacher with VLM calls) is not part of the demo.</p></div>
             <a class="btn primary" href="https://colab.research.google.com/github/MSherbinii/grade/blob/main/notebooks/grade_live_demo.ipynb">Open</a>
           </div>
           <div class="run-row off">

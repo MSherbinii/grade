@@ -489,37 +489,49 @@
     $("#lg-ops").innerHTML = "<span>" + legendKey("square", "var(--s-grade)") + "label-free (GRADE)</span><span>" + legendKey("square", "var(--s-clip)") + "oracle threshold</span>";
   }
 
-  /* decomposition ladder: where the untouched-suite gain comes from (thesis decomposition table) */
-  var STEPS = [
-    { n: "Recurrence-selected memory", s: "Recurrence memory", d: "no VLM in the selection", v: 90.5 },
-    { n: "VLM-selected memory (Stage IV)", s: "VLM-selected memory", d: "selection", v: 91.9, c: [1.4, .8, 2.0] },
-    { n: "Dense student (Stage VI)", s: "Dense student", d: "distillation", v: 92.4, c: [.5, 0, 1.1] },
-    { n: "Fused student (Stages I–VI)", s: "Fused student", d: "fusion", v: 91.0, c: [-1.4, -2.1, -.7] },
-    { n: "GRADE (final)", s: "GRADE (final)", d: "Stage VII", v: 91.1, c: [.1, 0, .1], big: true }
+  /* decomposition of the generalisation-suite result (thesis decomposition table), drawn as branches:
+     each node is compared with its reference node `ref` (difference and paired 95 % CI in `c`).
+     Branch "rec": reference memory selected by recurrence; branch "vlm": memory selected by the VLM.
+     Nodes with hide: true are placeholders for follow-up results; a branch heading is drawn only when
+     more than one branch has more than one visible node. */
+  var NODES = [
+    { id: "rec", b: "rec", n: "Recurrence-selected memory", s: "Recurrence memory", d: "no VLM in the selection", v: 90.5 },
+    { id: "recd", b: "rec", ref: "rec", n: "Dense student, recurrence memory", s: "Recurrence-distilled", d: "distillation", v: null, c: null, hide: true },
+    { id: "vlm", b: "vlm", ref: "rec", n: "VLM-selected memory (Stage IV)", s: "VLM-selected memory", d: "selection", v: 91.9, c: [1.4, .8, 2.0] },
+    { id: "dense", b: "vlm", ref: "vlm", n: "Dense student (Stage VI)", s: "Dense student", d: "distillation", v: 92.4, c: [.5, 0, 1.1] },
+    { id: "fused", b: "vlm", ref: "dense", n: "Fused student (Stages I–VI)", s: "Fused student", d: "fusion", v: 91.0, c: [-1.4, -2.1, -.7] },
+    { id: "final", b: "vlm", ref: "fused", n: "GRADE (final)", s: "GRADE (final)", d: "Stage VII", v: 91.1, c: [.1, 0, .1], big: true }
   ];
+  var BRANCH = { rec: "Memory selected by recurrence", vlm: "Memory selected by the VLM" };
   function steps() {
     var box = $("#ch-steps"); if (!box || !box.clientWidth) return;
-    var W = Math.max(300, box.clientWidth), narrow = W < 620, L = narrow ? 10 : 300, R = 46, T = 26, RH = narrow ? 70 : 46, DY = narrow ? 18 : 0;
-    var H = T + RH * STEPS.length + 4, x0 = 89, x1 = 93, X = function (v) { return L + (v - x0) / (x1 - x0) * (W - L - R); };
-    var Y = function (i) { return T + RH * i + RH / 2 + DY; };   // narrow: labels sit above the dot row
+    var vis = NODES.filter(function (st) { return !st.hide && st.v != null; });
+    var per = {}; vis.forEach(function (st) { per[st.b] = (per[st.b] || 0) + 1; });
+    var heads = Object.keys(per).filter(function (k) { return per[k] > 1; }).length > 1;
+    var rows = []; vis.forEach(function (st, i) { if (heads && (!i || vis[i - 1].b !== st.b)) rows.push({ head: st.b }); rows.push(st); });
+    var W = Math.max(300, box.clientWidth), narrow = W < 620, L = narrow ? 10 : 300, R = 46, T = 26, RH = narrow ? 70 : 46, DY = narrow ? 18 : 0, HH = 30;
+    var ys = [], yy = T; rows.forEach(function (r, i) { if (r.head) { if (i) yy += 14; ys.push(yy + 18); yy += HH; } else { ys.push(yy + RH / 2 + DY); yy += RH; } });
+    var H = yy + 4, x0 = 89, x1 = 93, X = function (v) { return L + (v - x0) / (x1 - x0) * (W - L - R); };
+    var at = {}; rows.forEach(function (r, i) { if (!r.head) at[r.id] = { x: X(r.v), y: ys[i] }; });
     var o = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '"><g class="grid">';
     for (var g = 89; g <= 93; g++) o += '<line x1="' + X(g) + '" x2="' + X(g) + '" y1="' + (T - 6) + '" y2="' + (H - 4) + '"/><text x="' + X(g) + '" y="' + (T - 12) + '" text-anchor="middle">' + g + "</text>";
     o += "</g>";
-    var stp = "", mks = "";
-    STEPS.forEach(function (st, i) {
-      var y = Y(i), x = X(st.v);
-      if (i) { var px = X(STEPS[i - 1].v), py = Y(i - 1); stp += '<path class="step" pathLength="1" style="--i:' + i + '" d="M' + px + " " + py + "V" + y + "H" + x + '"/>'; }
+    var stp = "", mks = "", hits = "", k = 0;
+    rows.forEach(function (st, i) {
+      var y = ys[i];
+      if (st.head) { o += '<text class="lbl mean" x="0" y="' + y + '">' + esc(BRANCH[st.head]) + "</text>"; return; }
+      var x = X(st.v), r0 = st.ref && at[st.ref]; k++;
+      if (r0) stp += '<path class="step" pathLength="1" style="--i:' + k + '" d="M' + r0.x + " " + r0.y + "V" + y + "H" + x + '"/>';
       var ly = narrow ? y - 34 : y - 3;
       o += '<text class="lbl' + (st.big ? " mean" : "") + '" x="0" y="' + ly + '">' + esc(narrow ? st.s : st.n) + "</text>";
       var dl = st.c ? st.d + " " + sg(st.c[0]) + " [" + sg(st.c[1]) + ", " + sg(st.c[2]) + "]" : st.d;
-      o += '<text class="sub" x="' + (narrow ? 0 : 0) + '" y="' + (ly + 17) + '"' + (narrow ? ' dx="' + 0 + '"' : "") + ">" + esc(dl) + "</text>";
-      mks += '<circle class="mk" cx="' + x + '" cy="' + y + '" r="' + (st.big ? 7.5 : 6) + '" style="--i:' + i + ';fill:' + (i ? "var(--s-grade)" : "var(--surface);stroke:var(--s-grade);stroke-width:2") + '"/>';
+      o += '<text class="sub" x="0" y="' + (ly + 17) + '">' + esc(dl) + "</text>";
+      mks += '<circle class="mk" cx="' + x + '" cy="' + y + '" r="' + (st.big ? 7.5 : 6) + '" style="--i:' + k + ';fill:' + (st.ref ? "var(--s-grade)" : "var(--surface);stroke:var(--s-grade);stroke-width:2") + '"/>';
       o += '<text class="val" x="' + (x + 12) + '" y="' + (y + 4.5) + '">' + f1(st.v) + "</text>";
       var th = "<b>" + esc(st.n) + "</b> " + f1(st.v) + (st.c ? " &middot; " + esc(dl) : "");
-      o += '<rect class="hit" x="0" y="' + (y - RH / 2) + '" width="' + W + '" height="' + RH + '" data-tip="' + esc(th) + '" tabindex="0" aria-label="' + esc(th.replace(/<[^>]+>/g, "")) + '"/>';
+      hits += '<rect class="hit" x="0" y="' + (y - RH / 2) + '" width="' + W + '" height="' + RH + '" data-tip="' + esc(th) + '" tabindex="0" aria-label="' + esc(th.replace(/<[^>]+>/g, "")) + '"/>';
     });
-    o = o.replace("</g>", "</g>" + stp) + mks;
-    box.innerHTML = o.replace(/(<rect class="hit"[^>]*\/>)/g, "") + o.match(/<rect class="hit"[^>]*\/>/g).join("") + "</svg>"; bindTips(box);
+    box.innerHTML = o.replace("</g>", "</g>" + stp) + mks + hits + "</svg>"; bindTips(box);
   }
 
   var DEV = [["MVTec AD", 99.4, 99.3], ["VisA", 96.4, 95.8], ["MVTec AD 2", 65.9, 66.5], ["MPDD", 93.2, 93.0], ["BTAD", 97.1, 96.9], ["Mean of five", 90.4, 90.3]];
@@ -684,7 +696,7 @@
       vMap.src = X + x.key + "_map.webp"; vMap.alt = "GRADE anomaly map";
       if (x.gt) { vGt.src = X + x.key + "_gt.webp"; vGt.alt = "ground-truth outline"; vGt.hidden = false; } else { vGt.removeAttribute("src"); vGt.hidden = true; }
       $("#ex-ds").textContent = x.dataset; $("#ex-cat").textContent = x.category.replace(/_/g, " ");
-      var su = $("#ex-suite"); su.textContent = x.suite === "untouched" ? "Untouched suite" : "Development suite"; su.className = "tag" + (x.suite === "untouched" ? " unt" : "");
+      var su = $("#ex-suite"); su.textContent = x.suite === "untouched" ? "Generalisation suite" : "Development suite"; su.className = "tag" + (x.suite === "untouched" ? " unt" : "");
       $("#ex-n").textContent = "stream of " + x.n + " images";
       $("#gtt").disabled = !x.gt;
       var s = state[x.key];

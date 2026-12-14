@@ -295,6 +295,15 @@ tr.ours td:first-child { box-shadow: inset 3px 0 0 var(--s-grade); }
 .lim svg { width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); fill: none; stroke: var(--ink-2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .lim h3 { margin-top: 14px; font-size: 16.5px; font-weight: 720; }
 .lim p { margin-top: 6px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+.evid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ev { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; box-shadow: var(--shadow); }
+.ev h3 { font-size: 16.5px; font-weight: 720; }
+.ev p { margin-top: 8px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+.ev p b { color: var(--ink-2); font-weight: 680; }
+.ev a { color: var(--acc); }
+.ev-ver { margin-top: 18px; }
+.ex-version { color: var(--muted); font-size: 13px; line-height: 1.5; margin: -4px 0 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.ex-version a { color: var(--acc); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
 .two > div { min-width: 0; }
 .two h2 { font-size: 26px; margin-bottom: 16px; }
@@ -336,6 +345,7 @@ tr.ours td:first-child { box-shadow: inset 3px 0 0 var(--s-grade); }
   .thumbs { grid-template-columns: repeat(6, 1fr); }
   .ace { grid-template-columns: 1fr; }
   .lims { grid-template-columns: 1fr; }
+  .evid { grid-template-columns: 1fr; }
   .two { grid-template-columns: 1fr; gap: 48px; }
 }
 @media (max-width: 640px) {
