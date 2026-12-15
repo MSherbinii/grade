@@ -1,4 +1,4 @@
-/* GRADE project page — v4.0. Vanilla JS, no dependencies. */
+/* GRADE project page, v4.0. Vanilla JS, no dependencies. */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -66,7 +66,7 @@
 
   /* ------------------------------------------------------------ reveal on scroll */
   if (!reduce && "IntersectionObserver" in window) {
-    var rv = $$(".sec .sec-h, .sec .card, .plate.big, .stagebar, .stagepanel, .lim, .tile, .two > div, .thumbs, .ex, .tryown");
+    var rv = $$(".sec .sec-h, .sec .card, .plate.big, .stagebar, .stagepanel, .mod, .decision, .lim, .tile, .two > div, .thumbs, .ex, .tryown");
     $$(".lims .lim, .tiles .tile").forEach(function (el, i) { el.style.setProperty("--d", (i % 3) * 90 + "ms"); });
     var rIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rIO.unobserve(e.target); } });
@@ -276,7 +276,8 @@
       });
     });
     im.setAttribute("data-f", "stage_comparative");
-    sel(2, false);
+    var k0 = btns.filter(function (b) { return b.classList.contains("key"); })[0];
+    sel(k0 ? +k0.getAttribute("data-st") : 0, false);
     var bgt = $("#bgdata"), bgImg = $("#bg-img"), bgCap = $("#bg-cap");
     if (bgt && bgImg) {
       var BG = Array.prototype.slice.call((bgt.content || bgt).querySelectorAll("div"));
@@ -296,7 +297,7 @@
       bgSel(0);
     }
     var tabs = $$(".figtabs:not(.bgtabs) button"), ov = $("#ov-img"), ovc = $("#ov-cap");
-    var OV = { overview: [698, "GRADE architecture (thesis figure): the offline teacher with Stages I to V and the deployed student with Stages VI and VII.", "Thesis figure &middot; offline teacher (I&ndash;V, uses the VLM) and deployed student (VI&ndash;VII, no VLM)."],
+    var OV = { overview: [734, "GRADE architecture (thesis figure): the offline teacher on the unlabelled stream and the deployed student.", "Thesis figure &middot; offline teacher, modules a and b (top), and deployed student, modules c and d (bottom). The badges number the pipeline steps in execution order."],
                teaser: [566, "GRADE in one picture (thesis teaser figure): VLM teacher with self-certified references offline, cloud-free student at deployment.", "Thesis figure &middot; GRADE in one picture, including a logical anomaly (MVTec LOCO AD) that only the comparison detects."] };
     ov.setAttribute("data-f", "overview");
     tabs.forEach(function (b) {
@@ -372,6 +373,7 @@
     var st = hollow ? "fill:var(--surface);stroke:" + color + ";stroke-width:2" : "fill:" + color;
     if (shape === "circle") return '<circle class="mk" cx="' + x + '" cy="' + y + '" r="' + r + '" style="' + st + '"/>';
     if (shape === "square") { var a = r * .9; return '<rect class="mk" x="' + (x - a) + '" y="' + (y - a) + '" width="' + 2 * a + '" height="' + 2 * a + '" rx="1.5" style="' + st + '"/>'; }
+    if (shape === "tdown") { var t = r * 1.2; return '<path class="mk" d="M' + x + " " + (y + t) + "L" + (x + t) + " " + (y - t * .8) + "L" + (x - t) + " " + (y - t * .8) + 'Z" style="' + st + '"/>'; }
     if (shape === "diamond") { var d = r * 1.25; return '<path class="mk" d="M' + x + " " + (y - d) + "L" + (x + d) + " " + y + "L" + x + " " + (y + d) + "L" + (x - d) + " " + y + 'Z" style="' + st + '"/>'; }
     var h = r * 1.2; return '<path class="mk" d="M' + x + " " + (y - h) + "L" + (x + h) + " " + (y + h * .8) + "L" + (x - h) + " " + (y + h * .8) + 'Z" style="' + st + '"/>';
   };
@@ -384,9 +386,10 @@
     { k: "clip", n: "AnomalyCLIP", c: "var(--s-clip)", sh: "triangle", v: [72.6, 75.8, 70.5, 97.7, 93.9, 65.6, 79.4] },
     { k: "vfm", n: "AnomalyVFM", c: "var(--s-vfm)", sh: "diamond", v: [85.2, 83.8, 74.5, 99.9, 97.3, 85.8, 87.8] },
     { k: "musc", n: "MuSc", c: "var(--s-musc)", sh: "square", v: [86.6, 86.5, 82.2, 98.9, 95.5, 81.4, 88.5] },
+    { k: "musc2", n: "MuSc-V2", c: "var(--s-musc2)", sh: "tdown", v: [85.5, 83.2, 83.9, 91.4, 97.0, 85.6, 87.8] },
     { k: "blind", n: "Blind VLM", c: "var(--s-vlm)", sh: "circle", hollow: true, vlm: true, v: [88.8, 87.3, 83.3, 93.9, 96.6, 75.5, 87.6] },
-    { k: "comp", n: "Comparative VLM", c: "var(--s-vlm)", sh: "square", hollow: true, vlm: true, v: [92.2, 91.1, 84.1, 99.9, 94.8, 74.9, 89.5] },
-    { k: "grade", n: "GRADE (final)", c: "var(--s-grade)", sh: "circle", big: true, v: [93.4, 92.4, 85.9, 99.9, 96.2, 78.9, 91.1] }
+    { k: "comp", n: "Semantic expert", c: "var(--s-vlm)", sh: "square", hollow: true, vlm: true, v: [92.2, 91.1, 84.1, 99.9, 94.8, 74.9, 89.5] },
+    { k: "grade", n: "GRADE", c: "var(--s-grade)", sh: "circle", big: true, v: [93.4, 92.4, 85.9, 99.9, 96.2, 78.9, 91.1] }
   ];
   var showVLM = false;
 
@@ -408,7 +411,7 @@
       o += '<text class="lbl' + (i === 6 ? " mean" : "") + '" x="0" y="' + (y + 4.5) + '">' + esc(narrow ? ROWS_S[i] : rn) + "</text>";
       o += '<line class="span" x1="' + X(Math.min.apply(null, vs)) + '" x2="' + X(Math.max.apply(null, vs)) + '" y1="' + y + '" y2="' + y + '"/>';
       ser.forEach(function (s) { o += tagMk(marker(s.sh, X(s.v[i]), y, s.big ? 7 : 5.5, s.c, s.hollow), s.k, i); });
-      if (i === 6) o += '<text class="val" x="' + (X(ser[ser.length - 1].v[6]) + 12) + '" y="' + (y + 4.5) + '">91.1</text>';
+      if (i === 6) o += '<text class="val" x="' + (X(ser[ser.length - 1].v[6]) + 12) + '" y="' + (y + 4.5) + '">' + f1(ser[ser.length - 1].v[6]) + "</text>";
       var tipH = "<b>" + esc(rn) + "</b><br>" + ser.slice().reverse().map(function (s) { return esc(s.n) + " " + f1(s.v[i]); }).join(" &middot; ");
       o += '<rect class="hit" x="0" y="' + (y - RH / 2) + '" width="' + W + '" height="' + RH + '" data-tip="' + esc(tipH) + '" tabindex="0" aria-label="' + esc(rn) + '"/>';
     });
@@ -429,6 +432,7 @@
 
   var DIFF = [
     { n: "vs MuSc", m: [2.6, 1.4, 3.7], r: [[6.8, 5.3, 8.3], [5.9, 4.6, 7.1], [3.7, 1.0, 6.2], [1.0, .8, 1.4], [.7, -1.8, 3.3], [-2.5, -8.5, 3.1]] },
+    { n: "vs MuSc-V2", m: [3.3, 2.3, 4.4], r: [[7.9, 6.4, 9.5], [9.2, 7.7, 10.8], [2.0, -.6, 4.6], [8.5, 7.7, 9.5], [-.8, -3.0, 1.0], [-6.7, -11.5, -2.1]] },
     { n: "vs AnomalyVFM", m: [3.3, 2.4, 4.3], r: [[8.2, 7.0, 9.4], [8.6, 7.2, 10.0], [11.4, 9.6, 13.2], [0, -.1, .2], [-1.1, -2.8, .2], [-6.9, -12.2, -1.8]] },
     { n: "vs AnomalyCLIP", m: [11.7, 10.5, 13.1], r: [[20.8, 19.0, 22.6], [16.6, 14.8, 18.5], [15.4, 12.3, 18.4], [2.2, 1.7, 2.7], [2.3, -1.2, 5.7], [13.3, 7.6, 19.2]] }
   ];
@@ -455,15 +459,17 @@
   }
   function diffs() {
     var box = $("#ch-diff"); if (!box) return;
-    var W = box.clientWidth, stacked = W < 760, GAPX = 28, LW = 92;
+    var W = box.clientWidth, n = DIFF.length, GAPX = 28, LW = 92, PAD = 8, RR = 40;
     if (!W) return;                                   // hidden tab: render when shown
-    if (stacked) {
+    var cols = W >= 1040 ? n : W >= 620 ? 2 : 1;
+    if (cols === 1) {
       box.style.gridTemplateColumns = "";
       box.innerHTML = DIFF.map(function (d) { return '<div><p class="m-t">GRADE ' + d.n + "</p>" + diffPanel(d, W, true) + "</div>"; }).join("");
     } else {
-      var plot = Math.floor((W - 2 * GAPX - LW - 2 * 8 - 3 * 40) / 3), ws = [LW + plot + 40, 8 + plot + 40, 8 + plot + 40];
+      var plot = Math.floor((W - (cols - 1) * GAPX - LW - (cols - 1) * PAD - cols * RR) / cols), ws = [];
+      for (var c = 0; c < cols; c++) ws.push((c ? PAD : LW) + plot + RR);
       box.style.gridTemplateColumns = ws.map(function (w) { return w + "px"; }).join(" ");
-      box.innerHTML = DIFF.map(function (d, j) { return '<div><p class="m-t"' + (j ? ' style="padding-left:8px"' : ' style="padding-left:' + LW + 'px"') + ">GRADE " + d.n + "</p>" + diffPanel(d, ws[j], j === 0) + "</div>"; }).join("");
+      box.innerHTML = DIFF.map(function (d, j) { var c = j % cols; return '<div><p class="m-t" style="padding-left:' + (c ? PAD : LW) + 'px">GRADE ' + d.n + "</p>" + diffPanel(d, ws[c], c === 0) + "</div>"; }).join("");
     }
     bindTips(box);
   }
@@ -471,8 +477,7 @@
   function ops() {
     var box = $("#ch-ops"); if (!box || !box.clientWidth) return;
     var W = Math.max(300, box.clientWidth), L = 70, R = 44, T = 10, BH = 18, G = 6, RG = 26;
-    var rows = [["SegF1", 34.7, 52.1], ["ClassF1", 76.6, 91.1]];
-    var H = T + rows.length * (2 * BH + G) + (rows.length - 1) * RG + 26;
+    var rows = [["SegF1", 34.7, 51.0], ["ClassF1", 76.6, 91.3]];    var H = T + rows.length * (2 * BH + G) + (rows.length - 1) * RG + 26;
     var X = function (v) { return L + v / 100 * (W - L - R); };
     var o = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '"><g class="grid">';
     for (var g = 0; g <= 100; g += 25) o += '<line x1="' + X(g) + '" x2="' + X(g) + '" y1="' + T + '" y2="' + (H - 20) + '"/><text x="' + X(g) + '" y="' + (H - 4) + '" text-anchor="middle">' + g + "</text>";
@@ -483,24 +488,24 @@
       o += '<text class="lbl" x="0" y="' + (y + BH + G / 2 + 4) + '">' + r[0] + "</text>";
       o += bar(X(0), y, X(r[1]) - X(0), BH, "var(--s-grade)") + '<text class="val" x="' + (X(r[1]) + 6) + '" y="' + (y + BH - 4.5) + '">' + f1(r[1]) + "</text>";
       o += bar(X(0), y + BH + G, X(r[2]) - X(0), BH, "var(--s-clip)") + '<text class="val" x="' + (X(r[2]) + 6) + '" y="' + (y + 2 * BH + G - 4.5) + '">' + f1(r[2]) + "</text>";
-      o += '<rect class="hit" x="0" y="' + y + '" width="' + W + '" height="' + (2 * BH + G) + '" data-tip="<b>' + r[0] + "</b> label-free " + f1(r[1]) + " &middot; oracle " + f1(r[2]) + '" tabindex="0" aria-label="' + r[0] + '"/>';
+      o += '<rect class="hit" x="0" y="' + y + '" width="' + W + '" height="' + (2 * BH + G) + '" data-tip="<b>' + r[0] + "</b> label-free " + f1(r[1]) + " &middot; best threshold in hindsight " + f1(r[2]) + '" tabindex="0" aria-label="' + r[0] + '"/>';
     });
     box.innerHTML = o + "</svg>"; bindTips(box);
-    $("#lg-ops").innerHTML = "<span>" + legendKey("square", "var(--s-grade)") + "label-free (GRADE)</span><span>" + legendKey("square", "var(--s-clip)") + "oracle threshold</span>";
+    $("#lg-ops").innerHTML = "<span>" + legendKey("square", "var(--s-grade)") + "label-free (GRADE)</span><span>" + legendKey("square", "var(--s-clip)") + "best threshold in hindsight</span>";
   }
 
   /* decomposition of the generalisation-suite result (thesis decomposition table), drawn as branches:
      each node is compared with its reference node `ref` (difference and paired 95 % CI in `c`).
-     Branch "rec": reference memory selected by recurrence; branch "vlm": memory selected by the VLM.
+     Branch "rec": recurrence-selected memory; branch "vlm": memory selected by the VLM.
      Nodes with hide: true are placeholders for follow-up results; a branch heading is drawn only when
      more than one branch has more than one visible node. */
   var NODES = [
     { id: "rec", b: "rec", n: "Recurrence-selected memory", s: "Recurrence memory", d: "no VLM in the selection", v: 90.5 },
     { id: "recd", b: "rec", ref: "rec", n: "Dense student, recurrence memory", s: "Recurrence-distilled", d: "distillation", v: null, c: null, hide: true },
-    { id: "vlm", b: "vlm", ref: "rec", n: "VLM-selected memory (Stage IV)", s: "VLM-selected memory", d: "selection", v: 91.9, c: [1.4, .8, 2.0] },
-    { id: "dense", b: "vlm", ref: "vlm", n: "Dense student (Stage VI)", s: "Dense student", d: "distillation", v: 92.4, c: [.5, 0, 1.1] },
-    { id: "fused", b: "vlm", ref: "dense", n: "Fused student (Stages I–VI)", s: "Fused student", d: "fusion", v: 91.0, c: [-1.4, -2.1, -.7] },
-    { id: "final", b: "vlm", ref: "fused", n: "GRADE (final)", s: "GRADE (final)", d: "Stage VII", v: 91.1, c: [.1, 0, .1], big: true }
+    { id: "vlm", b: "vlm", ref: "rec", n: "VLM-selected memory (module b)", s: "VLM-selected memory", d: "selection", v: 91.9, c: [1.4, .8, 2.0] },
+    { id: "dense", b: "vlm", ref: "vlm", n: "Dense student (module c)", s: "Dense student", d: "distillation", v: 92.4, c: [.5, 0, 1.1] },
+    { id: "fused", b: "vlm", ref: "dense", n: "Fused with the image heads (module d)", s: "Fused student", d: "fusion", v: 91.0, c: [-1.4, -2.1, -.7] },
+    { id: "final", b: "vlm", ref: "fused", n: "GRADE", s: "GRADE", d: "group-aware folds, two-scale branch, thresholds", v: 91.1, c: [.1, 0, .1], big: true }
   ];
   var BRANCH = { rec: "Memory selected by recurrence", vlm: "Memory selected by the VLM" };
   function steps() {
@@ -550,7 +555,26 @@
       o += '<text class="lbl' + (last ? " mean" : "") + '" x="0" y="' + (y + 4.5) + '">' + esc(narrow && last ? "Mean" : d[0]) + "</text>";
       o += '<path class="bar" style="--i:' + i + '" d="M' + x0 + " " + (y - BH / 2) + "H" + (x - r) + "Q" + x + " " + (y - BH / 2) + " " + x + " " + (y - BH / 2 + r) + "V" + (y + BH / 2 - r) + "Q" + x + " " + (y + BH / 2) + " " + (x - r) + " " + (y + BH / 2) + "H" + x0 + 'Z"/>';
       o += '<text class="val" x="' + (x + 8) + '" y="' + (y + 4.5) + '">' + f1(d[1]) + "</text>";
-      var th = "<b>" + esc(d[0]) + "</b> GRADE (final) " + f1(d[1]) + " &middot; GRADE-lite " + f1(d[2]);
+      var th = "<b>" + esc(d[0]) + "</b> GRADE " + f1(d[1]) + " &middot; SF " + f1(d[2]);
+      o += '<rect class="hit" x="0" y="' + (y - RH / 2) + '" width="' + W + '" height="' + RH + '" data-tip="' + esc(th) + '" tabindex="0" aria-label="' + esc(th.replace(/<[^>]+>/g, "")) + '"/>';
+    });
+    box.innerHTML = o + "</svg>"; bindTips(box);
+  }
+
+  var HELD = [["MuSc", 81.6, "var(--s-musc)"], ["MuSc-V2", 82.7, "var(--s-musc2)"], ["GRADE", 92.5, "var(--s-grade)"]];
+  function held() {
+    var box = $("#ch-held"); if (!box || !box.clientWidth) return;
+    var W = Math.max(300, box.clientWidth), narrow = W < 560, L = narrow ? 76 : 110, R = 46, T = 26, RH = 38, BH = 16;
+    var H = T + RH * HELD.length + 16, x0v = 70, X = function (v) { return L + (v - x0v) / (100 - x0v) * (W - L - R); };
+    var o = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '"><g class="grid">';
+    for (var g = 70; g <= 100; g += 10) o += '<line x1="' + X(g) + '" x2="' + X(g) + '" y1="' + (T - 6) + '" y2="' + (H - 12) + '"/><text x="' + X(g) + '" y="' + (T - 12) + '" text-anchor="middle">' + g + "</text>";
+    o += "</g>";
+    HELD.forEach(function (d, i) {
+      var y = T + RH * i + RH / 2, x = X(d[1]), r = 4, xa = X(x0v), last = i === HELD.length - 1;
+      o += '<text class="lbl' + (last ? " mean" : "") + '" x="0" y="' + (y + 4.5) + '">' + esc(d[0]) + "</text>";
+      o += '<path class="bar" style="--i:' + i + ";fill:" + d[2] + '" d="M' + xa + " " + (y - BH / 2) + "H" + (x - r) + "Q" + x + " " + (y - BH / 2) + " " + x + " " + (y - BH / 2 + r) + "V" + (y + BH / 2 - r) + "Q" + x + " " + (y + BH / 2) + " " + (x - r) + " " + (y + BH / 2) + "H" + xa + 'Z"/>';
+      o += '<text class="val" x="' + (x + 8) + '" y="' + (y + 4.5) + '">' + f1(d[1]) + "</text>";
+      var th = "<b>" + esc(d[0]) + "</b> " + f1(d[1]) + " image AUROC, 20 held-out Real-IAD Variety categories";
       o += '<rect class="hit" x="0" y="' + (y - RH / 2) + '" width="' + W + '" height="' + RH + '" data-tip="' + esc(th) + '" tabindex="0" aria-label="' + esc(th.replace(/<[^>]+>/g, "")) + '"/>';
     });
     box.innerHTML = o + "</svg>"; bindTips(box);
@@ -580,7 +604,7 @@
   }
   [aA, aP, aN].forEach(function (el) { if (el) el.addEventListener("input", ace); });
 
-  function renderCharts() { dots(); diffs(); steps(); dev(); ops(); ace(); }
+  function renderCharts() { dots(); diffs(); held(); steps(); dev(); ops(); ace(); }
   /* play the entrance animation once per chart, the first time it scrolls into view */
   if (!reduce && "IntersectionObserver" in window) {
     var cIO = new IntersectionObserver(function (es) {
