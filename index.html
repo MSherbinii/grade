@@ -87,7 +87,7 @@
   </div>
 
   <div class="wrap">
-    <p class="tldr">An unlabelled production stream and a product name are enough. A VLM inspects each image <em>next to normal references certified from the stream itself</em>, and a small student learns its evidence and then runs alone.</p>
+    <p class="tldr">An unlabelled production stream and a product name are enough to commission GRADE. A VLM inspects each image <em>next to normal references certified from the stream itself</em>, and a small student learns its evidence and then runs alone. Its automatic accept/reject decision still has to be validated on a small reviewed sample.</p>
     <div class="stats">
       <div class="stat"><b data-count="91.1">91.1</b><span>mean image AUROC on six design-untouched datasets <small>post-audit rescoring</small></span></div>
       <div class="stat"><b data-count="2.6" data-sign="+">+2.6</b><span>over MuSc, the strongest baseline, on identical images <small>paired 95&nbsp;% CI [+1.4, +3.7]</small></span></div>
@@ -98,7 +98,7 @@
       <div class="abs-body">
         <p>After a product changeover, a visual inspection system has to learn a new part without labelled defects or curated defect-free images, from unlabelled production images of which an unknown and sometimes large share is defective. Vision-language models judge whole images fairly well, but they miss small defects, localise them poorly, have no information about the intended appearance of a specific product unless they are shown a reference, and are too slow and costly for inline use; visual zero-shot detectors assume that frequent structures are normal. To the author&rsquo;s knowledge, no method estimates per product and without labels how reliable a dense visual expert is relative to a vision-language model.</p>
         <p>This thesis presents GRADE, which uses a frozen vision-language model only offline, as a teacher whose evidence is checked before it is used, and distils this evidence into a cloud-free student. GRADE has four modules. The first finds normal references in the stream: recurrence and the language model certify images on other folds, and the language model judges every image next to two of them; on MVTec LOCO AD this comparison raises the area under the ROC curve (AUROC) of the teacher for logical anomalies from 76.5 to 88.2. The second builds a reference memory from the images that the comparison rates most normal; a label-free agreement test on held-out folds audits it and tracks its accuracy only coarsely (Spearman 0.58). The third distils comparative verdicts and memory maps, instead of weak pseudo-boxes, into a student on a frozen backbone, and the fourth fuses its terms and sets label-free operating points. The student returns an image score, an anomaly map and binary decisions in 46&ndash;60&nbsp;ms per image up to 900&nbsp;&times;&nbsp;900&nbsp;px on one GPU.</p>
-        <p>All design decisions were made on a development suite of 27 categories, on which GRADE reaches an image AUROC of 90.4. On six generalisation sets that were untouched by its design, GRADE reaches an image AUROC of 91.1, +2.6 [+1.4, +3.7] above MuSc on identical images. On 20 held-out Real-IAD Variety products, scored once after freezing, GRADE reaches 92.5 and leads MuSc and MuSc-V2 by about 10 points in the image bootstrap; across categories, the interval against MuSc includes zero. A pooling variant selected on the development suite did not transfer to them. Most of the margin comes from the visual pipeline whose references the language model selects: on the held-out products, the same branch distilled from references chosen without it lost 11 to 13 points. The fused score is not significantly above a nearly language-model-free memory. GRADE falls short on MVTec AD 2 (image AUROC 65.9), where feature resolution limits the detection of defects of a few pixels, and its label-free image decision fails on streams dominated by defects, so operating points still need operator confirmation.</p>
+        <p>All design decisions were made on a development suite of 27 categories, on which GRADE reaches an image AUROC of 90.4. On six generalisation sets that were untouched by its design, GRADE reaches an image AUROC of 91.1, +2.6 [+1.4, +3.7] above MuSc on identical images. On 20 held-out Real-IAD Variety products, scored once after freezing, GRADE reaches 92.5 and leads MuSc and MuSc-V2 by about 10 points in the image bootstrap; across categories, the interval against MuSc includes zero. A pooling variant selected during development did not transfer. Most of the margin comes from the visual pipeline whose references the language model selects: on the held-out products, the same branch distilled from references chosen without it lost 11 to 13 points. On the six sets, the fused score is only 0.6 above a recurrence-selected memory whose size the language model sets. GRADE falls short on MVTec AD 2 (image AUROC 65.9), where feature resolution limits the detection of defects of a few pixels, and its label-free image decision fails on streams dominated by defects, so operating points still need operator confirmation.</p>
       </div>
     </details>
   </div>
@@ -152,7 +152,7 @@
       <li class="mod">
         <p class="mod-k"><b>b</b><span>Offline teacher</span></p>
         <h3>Visual supervision from certified references</h3>
-        <p>A reference memory of the images the semantic expert rates most normal is the visual expert. Its maps are the dense targets of the student. An agreement audit measures without labels how far it can be trusted; it is reported, not distilled.</p>
+        <p>A reference memory of the images the semantic expert rates most normal is the visual expert; the certified set fixes its size, but its members are chosen by the semantic score and need not be certified themselves. Its maps are the dense targets of the student. An agreement audit measures without labels how far it can be trusted; it is reported, not distilled.</p>
       </li>
       <li class="mod stu">
         <p class="mod-k"><b>c</b><span>Deployed student</span></p>
@@ -210,7 +210,7 @@
     </div>
     <template id="stages">
       <div data-f="stage_recurrence" data-h="424" data-t="Module a &middot; Recurrence" data-n="80.5" data-l="image AUROC on the development suite, without any VLM">Patches that do not recur in the rest of the stream are suspicious. Lower-tail distances to all other images give a recurrence map, candidate regions and a first label-free ranking. Recurrence alone cannot tell a frequent defect from a normal mode.</div>
-      <div data-f="stage_certification" data-h="476" data-t="Module a &middot; Certification" data-n="2 checks" data-l="with different failure modes must agree before an image becomes a reference">A blind VLM gate judges each part from the product name alone, and the candidate regions from recurrence are verified. Only images that both checks call normal are certified. &ldquo;Certified&rdquo; is operational, not a statistical purity guarantee.</div>
+      <div data-f="stage_certification" data-h="476" data-t="Module a &middot; Certification" data-n="2 checks" data-l="with different failure modes must agree before an image becomes a reference">A blind VLM gate judges each part from the product name alone, and the candidate regions from recurrence are verified. Only images that both checks call normal are certified. &ldquo;Certified&rdquo; is operational, an estimate of normality and not a purity guarantee. When fewer than two certified normals exist in the other folds, the references are ranked by the blind gate alone (1.7&nbsp;% of the comparative queries).</div>
       <div data-f="stage_comparative" data-h="400" data-t="Module a &middot; Comparative inspection, the semantic expert" data-n="76.5 &rarr; 88.2" data-l="logical-anomaly AUROC of the teacher on MVTec LOCO AD, blind VLM vs. comparison">The central step: the VLM judges each image next to two certified normals from other folds, which gives it the product-specific reference it lacks on its own.</div>
       <div data-f="stage_memory" data-h="307" data-t="Module b &middot; Reference memory, the visual expert" data-n="+1.4" data-l="image AUROC gained when the semantic expert chooses the memory instead of recurrence, six generalisation sets">A dense nearest-neighbour map against the images the semantic expert rates most normal, with references from other folds only. It localises, and its maps are the dense targets of the student.</div>
       <div data-f="stage_ace" data-h="360" data-t="Module b &middot; Agreement audit" data-n="r = 0.75" data-l="Pearson correlation of the label-free agreement with the true AUROC; Spearman 0.58, so the ranking is only coarse">Measures without labels how well the visual expert agrees with the semantic one. It is optimistic, and it is an audit: the deployed score does not use it.</div>
@@ -224,7 +224,7 @@
         <div class="fig-scroll"><button class="zoomable" type="button" data-zoom aria-label="Zoom the protocol figure">
           <img class="fig-img" src="static/fig/protocol.webp" srcset="static/fig/protocol.webp 1200w, static/fig/protocol@2x.webp 2400w" sizes="(max-width: 1128px) 100vw, 1080px" width="1200" height="496" alt="Evaluation protocol (thesis figure): cross-fitting, label guard and pre-registered suites." loading="lazy" decoding="async">
         </button></div>
-        <p class="fig-cap">Cross-fitting, label guard and pre-registered suites: every quantity used for an image in fold <i>k</i> comes from the other folds, and labels are read only by the evaluation code.</p>
+        <p class="fig-cap">Cross-fitting, label guard and pre-registered suites. No image is its own reference, its own target or a member of its own memory, and the heads that score an image were fitted on other folds. The folds are not independent: recurrence, rank-based targets and standardisation still couple them indirectly, so a separate three-partition test scores images never seen during commissioning. Labels are read only by the evaluation code.</p>
       </div>
     </details>
   </div>
@@ -347,7 +347,7 @@
           <p class="c-t">Products held out from development <span class="muted">&middot; 20 Real-IAD Variety categories, image AUROC</span></p>
         </div>
         <div class="chart" id="ch-held" role="img" aria-label="Bar chart of image AUROC on 20 held-out Real-IAD Variety categories: MuSc 81.6, MuSc-V2 82.7, GRADE 92.5"></div>
-        <p class="c-note">Never processed before the configuration was frozen; labels opened once by a single evaluation script. In the image bootstrap GRADE is +10.9 [+9.5, +12.2] above MuSc and +9.8 [+8.3, +11.1] above MuSc-V2; across categories the interval against MuSc includes zero. With recurrence-selected references the same dense branch lost 11 to 13 points. On the two held-out Eyecandies products the dense branch alone is better than GRADE (77.4 against 69.5), as on the untouched Eyecandies set.</p>
+        <p class="c-note">Never processed before the configuration was frozen; labels opened once by a single evaluation script. In the image bootstrap GRADE is +10.9 [+9.5, +12.2] above MuSc and +9.8 [+8.3, +11.1] above MuSc-V2; across categories the interval against MuSc includes zero. With recurrence-selected references the same dense branch lost 11 to 13 points; of the images the recurrence rule rates most normal, the semantic expert flags 30&nbsp;% as defective, against 2.9&nbsp;% in the VLM-selected memory (a VLM estimate, not a label count). On the two held-out Eyecandies products the dense branch alone is better than GRADE (77.4 against 69.5), as on the untouched Eyecandies set.</p>
       </div>
 
       <div class="card chart-card">
@@ -355,7 +355,7 @@
           <p class="c-t">Where the gain comes from <span class="muted">&middot; six-set mean image AUROC, paired 95&nbsp;% CI per step</span></p>
         </div>
         <div class="chart" id="ch-steps" role="img" aria-label="Decomposition of the generalisation-suite result: recurrence-selected memory 90.5, VLM-selected memory 91.9 (selection +1.4), dense student 92.4 (distillation +0.5), fused student 91.0 (fusion minus 1.4), GRADE 91.1"></div>
-        <p class="c-note">Letting the VLM choose the reference memory is where its value enters (+1.4); distilling that memory into the dense student adds +0.5. The fixed fusion with the semantic terms then costs 1.4, entirely on Eyecandies, so the fused student is not significantly above the nearly VLM-free memory (+0.5 [&minus;0.4, +1.5]). Controls on matched hardware confirm the selection step: the dense branch from VLM-selected references reaches 92.5, from three recurrence-selected memories 90.8 to 91.3, +1.2 to +1.7 with intervals above zero.</p>
+        <p class="c-note">Letting the VLM choose the reference memory is where its value enters (+1.4); distilling that memory into the dense student adds +0.5. The fixed fusion with the semantic terms then costs 1.4, entirely on Eyecandies, so the fused student is not significantly above the recurrence-selected memory, whose size the VLM sets (+0.5 [&minus;0.4, +1.5]). Controls on matched hardware confirm the selection step: the dense branch from VLM-selected references reaches 92.5, from three recurrence-selected memories 90.8 to 91.3, +1.2 to +1.7 with intervals above zero.</p>
       </div>
 
       <details class="tbl">
@@ -445,7 +445,7 @@
     <header class="sec-h">
       <p class="eyebrow"><span class="en">06</span>Limitations</p>
       <h2>Where it falls short</h2>
-      <p class="lead">A good ranking is not yet a good decision. The label-free image decision can fail on streams that are mostly defective.</p>
+      <p class="lead">A good ranking is not yet a good decision. The label-free image decision can fail on streams that are mostly defective, and on images never seen during commissioning it misses more than a third of the defects.</p>
     </header>
 
     <div class="decision" id="decision">
@@ -463,10 +463,54 @@
           <div><b class="warn">94.7&nbsp;%</b><span>of their defects missed by the label-free decision</span></div>
           <div><b>17.3&nbsp;%</b><span>balanced error, untouched suite, vs. 11.6&nbsp;% with the best threshold in hindsight</span></div>
         </div>
-        <p>This absorption caused 32 of the 41 failing decisions on the untouched suite (60 categories) and occurred only in defect-majority streams. Three other label-free rules were registered and tested; none met its gate.</p>
+        <p>This absorption caused 32 of the 41 failing decisions on the untouched suite (60 categories) and occurred only in defect-majority streams. Ten label-free alternatives were registered with fixed constants before they were scored, three in a first round and seven later; none met its gate, so GRADE keeps the mixture.</p>
         <p class="dec-do"><b>In practice:</b> score a few known-good parts and check where the decision lies, or validate the operating point on a small reviewed sample before acting on it.</p>
       </div>
     </div>
+
+    <div class="decision split" id="deploy">
+      <div class="dec-txt">
+        <h3>Deployment on images never seen during commissioning</h3>
+        <p>Thirteen development categories with at least 150 images were split by near-duplicate group into three partitions: A (50&nbsp;%) for the VLM teacher, the references and the student, B (20&nbsp;%) for the label-free image threshold, and C (30&nbsp;%), scored one image at a time by the frozen student, without VLM calls or adaptation.</p>
+        <div class="dec-nums four">
+          <div><b>91.9</b><span>image AUROC on C, 13 categories [88.0, 95.9]</span></div>
+          <div><b>8.3&nbsp;%</b><span>of normal images rejected</span></div>
+          <div><b class="warn">36.8&nbsp;%</b><span>of defects missed</span></div>
+          <div><b>22.6&nbsp;%</b><span>balanced error; 6 of 13 categories catastrophic</span></div>
+        </div>
+        <p><b>The ranking transfers; the automatic decision does not.</b> Where B holds few normal images (MVTec AD pill, BTAD 02), the threshold misses most defects at zero false rejections; on MVTec AD 2 can and fabric the ranking itself fails (58.0 and 71.4). Catastrophic: miss rate above 50&nbsp;% or false-positive rate above 30&nbsp;%.</p>
+      </div>
+      <div class="dec-txt">
+        <h3>Decision with simulated expert feedback</h3>
+        <p>A separate information setting, never mixed with the zero-annotation results: a simulated expert reveals the labels of a few queried images per category, which are then excluded from the evaluation. Balanced error on the partitions C, logistic classifier on the fused terms with uncertainty sampling:</p>
+        <div class="dec-nums">
+          <div><b>22.6&nbsp;%</b><span>no feedback</span></div>
+          <div><b>13.9&nbsp;%</b><span>8 judgements per category, gain +8.7 [&minus;1.8, +17.5]</span></div>
+          <div><b>10.3&nbsp;%</b><span>32 judgements per category, gain +12.3 [+3.1, +20.5]</span></div>
+        </div>
+        <p>Three verified normal images of the pill commissioning sample lower its miss rate from 94.7 to 2.6&nbsp;% without a false rejection. The registered criterion for adopting this mode was not met: at eight judgements three categories stayed catastrophic, and the interval of the gain on C includes zero. MVTec AD 2 can stays catastrophic under every rule and budget. Continual adaptation during production was not tested.</p>
+      </div>
+    </div>
+
+    <details class="tbl dec-tbl">
+      <summary><span>Show the registered decision rules</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule, development suite</th><th>FPR</th><th>Miss</th><th>Balanced<br>error</th><th>Catastrophic<br>categories</th><th>Coverage</th><th>Failed<br>gates</th></tr></thead>
+          <tbody>
+            <tr class="ours"><td>Two-component mixture<small>kept in GRADE</small></td><td>7.3</td><td>28.1</td><td>17.7</td><td>10</td><td>100</td><td>&ndash;</td></tr>
+            <tr class="sep"><td>Anchored mixture, nominal 5&nbsp;% threshold</td><td>8.7</td><td>26.1</td><td>17.4</td><td>6</td><td>100</td><td>G1, G3, G4, G6</td></tr>
+            <tr><td>Anchored mixture, posterior</td><td>6.8</td><td>23.3</td><td>15.1</td><td>4</td><td>100</td><td>G1, G3, G4</td></tr>
+            <tr><td>Robust threshold on certified normals</td><td>14.5</td><td>20.0</td><td>17.2</td><td>6</td><td>92.6</td><td>G2, G3, G4</td></tr>
+            <tr><td>Anchored threshold with category review</td><td>5.9</td><td>20.7</td><td>13.3</td><td>3</td><td>83.4</td><td>G3, G4, G5, G6</td></tr>
+            <tr><td>Anchored mixture with uncertainty review</td><td>4.5</td><td>19.1</td><td>11.8</td><td>3</td><td>85.4</td><td>G4, G6</td></tr>
+            <tr><td>Weighting of the fused terms from confident verdicts</td><td>4.5</td><td>19.1</td><td>11.8</td><td>1</td><td>22.2</td><td>G5, G6</td></tr>
+            <tr><td>Independent visual and semantic decision</td><td>4.3</td><td>18.6</td><td>11.4</td><td>3</td><td>84.5</td><td>G4, G5, G6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Percent, pooled over the 3,848 development images. FPR, miss and balanced error are computed on the images a rule decides automatically; coverage is the share decided automatically, averaged over categories. A low error at low coverage is not full-coverage performance: the weighting of the fused terms decides only 22.2&nbsp;% of the images. Catastrophic: miss rate above 50&nbsp;% or false-positive rate above 30&nbsp;%. Gates, registered before scoring: G1 miss rate, G2 false positives, G3 balanced error at least 5 points lower with an interval above zero, G4 at most two catastrophic categories, G5 coverage of at least 85&nbsp;%, G6 a stress test with 0 to 95&nbsp;% defective images. The three first-round rules (reference-tail quantile, median and MAD, mixture with a review band) also failed.</p>
+    </details>
 
     <div class="lims">
       <div class="lim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5M11 9v4M9 11h4"/></svg><h3>Tiny defects</h3><p>Features at patch size 14 do not resolve defects of a few pixels: on MVTec AD 2, defects below 0.05&nbsp;% of the image reach 50.4 image AUROC, against 71.9 for the blind VLM.</p></div>
@@ -497,14 +541,14 @@
       </div>
       <div class="ev">
         <h3>Reproduction (partial)</h3>
-        <p>A re-run of the released benchmark command (hash tie-break, released verdict files, no VLM call, one NVIDIA A10G) completed 37 of the benchmark&rsquo;s 87 categories. 32 of the 37 lay within 0.5 AUROC points of the thesis values, every completed dataset mean lay within 0.5, and the development mean was 90.5 against the published 90.4. Five small categories deviated by 0.6 to 1.7 points, where one changed rank moves the AUROC that much. DAGM and the two Real-IAD Variety sets did not finish within the time budget and are not reproduced yet.</p>
+        <p>A re-run of the released benchmark command (hash tie-break, released verdict files, no VLM call, one NVIDIA A10G) completed 37 of the benchmark&rsquo;s 87 categories. 32 of the 37 lay within 0.5 AUROC points of the thesis values, every completed dataset mean lay within 0.5, and the development mean was 90.5 against the published 90.4. Five small categories deviated by 0.6 to 1.7 points, where one changed rank moves the AUROC that much. DAGM and the two Real-IAD Variety sets did not finish within the time budget and are not reproduced yet. The continuous integration of the code runs CPU unit tests only; it does not reproduce the benchmark.</p>
       </div>
       <div class="ev">
         <h3>Limitations</h3>
-        <p>Defects of a few pixels on MVTec AD 2, a label-free image decision that can fail on defect-dominated streams and needs operator confirmation, and a fixed fusion that hurts where the VLM is weak (Eyecandies). Details in <a href="#limits">Limitations</a>.</p>
+        <p>Defects of a few pixels on MVTec AD 2, a label-free image decision that can fail on defect-dominated streams and on unseen images (balanced error 22.6&nbsp;% in the three-partition test) and needs operator confirmation, and a fixed fusion that hurts where the VLM is weak (Eyecandies). Details in <a href="#limits">Limitations</a>.</p>
       </div>
     </div>
-    <p class="fine ev-ver">Results version: thesis 1bc308af, 15 December 2026; pre-registered development and generalisation suites, label-free hash tie-break, MuSc-V2 baseline, displayed means rounded to one decimal.</p>
+    <p class="fine ev-ver">Results version: thesis of 15 December 2026; pre-registered development and generalisation suites, held-out Real-IAD Variety products, three-partition deployment test, registered decision rules and simulated expert feedback, label-free hash tie-break, MuSc-V2 baseline, displayed means rounded to one decimal.</p>
   </div>
 </section>
 

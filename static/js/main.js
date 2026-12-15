@@ -505,7 +505,7 @@
     { id: "vlm", b: "vlm", ref: "rec", n: "VLM-selected memory (module b)", s: "VLM-selected memory", d: "selection", v: 91.9, c: [1.4, .8, 2.0] },
     { id: "dense", b: "vlm", ref: "vlm", n: "Dense student (module c)", s: "Dense student", d: "distillation", v: 92.4, c: [.5, 0, 1.1] },
     { id: "fused", b: "vlm", ref: "dense", n: "Fused with the image heads (module d)", s: "Fused student", d: "fusion", v: 91.0, c: [-1.4, -2.1, -.7] },
-    { id: "final", b: "vlm", ref: "fused", n: "GRADE", s: "GRADE", d: "group-aware folds, two-scale branch, thresholds", v: 91.1, c: [.1, 0, .1], big: true }
+    { id: "final", b: "vlm", ref: "fused", n: "GRADE", s: "GRADE", d: "group-aware folds, two-scale branch, thresholds", ds: "group folds, two-scale, thresholds", v: 91.1, c: [.1, 0, .1], big: true }
   ];
   var BRANCH = { rec: "Memory selected by recurrence", vlm: "Memory selected by the VLM" };
   function steps() {
@@ -529,8 +529,9 @@
       if (r0) stp += '<path class="step" pathLength="1" style="--i:' + k + '" d="M' + r0.x + " " + r0.y + "V" + y + "H" + x + '"/>';
       var ly = narrow ? y - 34 : y - 3;
       o += '<text class="lbl' + (st.big ? " mean" : "") + '" x="0" y="' + ly + '">' + esc(narrow ? st.s : st.n) + "</text>";
-      var dl = st.c ? st.d + " " + sg(st.c[0]) + " [" + sg(st.c[1]) + ", " + sg(st.c[2]) + "]" : st.d;
-      o += '<text class="sub" x="0" y="' + (ly + 17) + '">' + esc(dl) + "</text>";
+      var ci = st.c ? " " + sg(st.c[0]) + " [" + sg(st.c[1]) + ", " + sg(st.c[2]) + "]" : "";
+      var dl = st.d + ci, dv = (narrow && st.ds ? st.ds : st.d) + ci;
+      o += '<text class="sub" x="0" y="' + (ly + 17) + '">' + esc(dv) + "</text>";
       mks += '<circle class="mk" cx="' + x + '" cy="' + y + '" r="' + (st.big ? 7.5 : 6) + '" style="--i:' + k + ';fill:' + (st.ref ? "var(--s-grade)" : "var(--surface);stroke:var(--s-grade);stroke-width:2") + '"/>';
       o += '<text class="val" x="' + (x + 12) + '" y="' + (y + 4.5) + '">' + f1(st.v) + "</text>";
       var th = "<b>" + esc(st.n) + "</b> " + f1(st.v) + (st.c ? " &middot; " + esc(dl) : "");
